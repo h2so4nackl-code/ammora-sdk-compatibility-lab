@@ -1,0 +1,22 @@
+[
+  {
+    "name": "rehashed-green-verdict",
+    "exit": 2,
+    "reason": "INCONCLUSIVE: Final release summary differs"
+  },
+  {
+    "name": "rehashed-dashboard",
+    "exit": 2,
+    "reason": "INCONCLUSIVE: Dashboard differs"
+  },
+  {
+    "name": "rehashed-extra-file",
+    "exit": 2,
+    "reason": "INCONCLUSIVE: Integrated report coverage differs"
+  },
+  {
+    "name": "rehashed-incomplete-test-log",
+    "exit": 2,
+    "reason": "INCONCLUSIVE: Inconsistent test counters"
+  }
+]

@@ -1,0 +1,27 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {mkdtemp, mkdir, writeFile, rm, symlink} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {packageInventory,treeIdentity,assertIdentity,lockInventory} from "./artifact-provenance.mjs";
+import {testCounts,checkCounts,checkGate,checkReplay} from "./qualification-controls.mjs";
+import net from "node:net";
+import http from "node:http";
+import dns from "node:dns";
+const integrity="sha512-"+Buffer.alloc(64).toString("base64");
+const lock={lockfileVersion:3,packages:{"":{}, "node_modules/demo":{version:"1.0.0",integrity}}};
+async function fixture(fn){const dir=await mkdtemp(join(tmpdir(),"ammora-test-"));try{await mkdir(join(dir,"demo"));await writeFile(join(dir,"demo/package.json"),JSON.stringify({name:"demo",version:"1.0.0"}));await writeFile(join(dir,"demo/index.js"),"export const x=1;");await fn(dir);}finally{await rm(dir,{recursive:true,force:true});}}
+test("full package tree hash catches changed transitive implementation",async()=>fixture(async dir=>{const before=await packageInventory(dir,lock);await writeFile(join(dir,"demo/index.js"),"export const x=2;");const after=await packageInventory(dir,lock);assert.notEqual(before.sha256,after.sha256);assert.throws(()=>assertIdentity(after,before,"installed"),/differs/);}));
+test("unlocked package refuses inventory",async()=>fixture(async dir=>{await mkdir(join(dir,"unexpected"));await assert.rejects(packageInventory(dir,lock),/coverage/);}));
+test("missing locked package refuses inventory",async()=>fixture(async dir=>{await rm(join(dir,"demo"),{recursive:true});await assert.rejects(packageInventory(dir,lock),/coverage/);}));
+test("version change refuses inventory",async()=>fixture(async dir=>{await writeFile(join(dir,"demo/package.json"),JSON.stringify({name:"demo",version:"1.0.1"}));await assert.rejects(packageInventory(dir,lock),/identity/);}));
+test("package symlink cannot hide outside artifact",async()=>fixture(async dir=>{await symlink(join(dir,"demo/index.js"),join(dir,"demo/alternate.js"));await assert.rejects(packageInventory(dir,lock),/Symlink/);}));
+test("source tree identity includes prior untracked data files",async()=>fixture(async dir=>{const original=await treeIdentity(dir);await writeFile(join(dir,"extra.txt"),"extra");assert.notEqual((await treeIdentity(dir)).sha256,original.sha256);}));
+test("conditional optional packages do not pollute current platform coverage",()=>{const l=structuredClone(lock);l.packages["node_modules/optional"]={version:"1.0.0",integrity,os:["fixture-other"],optional:true};assert.deepEqual(Object.keys(lockInventory(l,"linux","x64")),["demo"]);l.packages["node_modules/optional"].optional=false;assert.throws(()=>lockInventory(l,"linux","x64"),/Required/);});
+test("nested lock or missing integrity cannot qualify exact artifact",()=>{const l=structuredClone(lock);l.packages["node_modules/demo/node_modules/x"]={version:"1",integrity};assert.throws(()=>lockInventory(l),/Unsupported/);delete l.packages["node_modules/demo/node_modules/x"];delete l.packages["node_modules/demo"].integrity;assert.throws(()=>lockInventory(l),/Unsupported/);});
+const counters="ℹ tests 3\nℹ pass 2\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\n";
+test("intentional negative tests have precise counts",()=>{checkCounts(testCounts(counters),{tests:3,pass:2,fail:1});assert.throws(()=>checkCounts(testCounts(counters),{tests:3,pass:3,fail:0}),/differs/);});
+test("incomplete or duplicated summary is refused",()=>{assert.throws(()=>testCounts(counters.replace("ℹ todo 0\n","")),/Missing/);assert.throws(()=>testCounts(counters+counters),/repeated/);assert.throws(()=>testCounts(counters.replace("ℹ tests 3","ℹ tests 4")),/Inconsistent/);});
+test("blocked reference cannot be reported as a successful SDK upgrade",()=>{assert.throws(()=>checkGate({decision:{status:"BLOCK_UPGRADE"}},{},{}),/not clean/);});
+test("equal malformed replay rows do not count as evidence",()=>{assert.throws(()=>checkReplay({sdk:"0.4.3",rows:[]},{sdk:"0.4.4",rows:[]},{sdk:"0.4.3",rows:[]},{sdk:"0.4.4",rows:[]}),/Unsupported/);});
+test("guard denies fetch, sockets, HTTP and DNS before any network call",async()=>{await import("./offline-guard-v1.mjs");const re=/OFFLINE_QUALIFICATION_NETWORK_DENIED/;await assert.rejects(fetch("https://offline.invalid"),re);assert.throws(()=>net.createConnection(1,"localhost"),re);assert.throws(()=>http.request("http://offline.invalid"),re);assert.throws(()=>dns.lookup("offline.invalid",()=>{}),re);});

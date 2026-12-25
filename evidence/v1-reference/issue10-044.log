@@ -1,0 +1,19 @@
+✔ partner Config and first-buy inputs reach the public SDK atomic factory calldata (10.513442ms)
+✔ Config owner cannot be silently replaced by a different caller/Creator (3.417806ms)
+✔ review approval binds recipients, metadata, amounts, target and expiry (11.989731ms)
+✔ issue #10: atomic preview accepts a reviewed receiver replacing a zero template placeholder (5.693957ms)
+✔ team recipients reach SDK calldata while all other economics and the template remain unchanged (9.221243ms)
+✔ recipient files reject ambiguous overrides, missing fields, invalid/zero addresses and noncanonical IDs (0.494691ms)
+✔ a stale template, disabled template or wrong deployment is refused before authoring (1.194303ms)
+✔ review hash binds every selected recipient, owner, supply, chain and registry (6.810055ms)
+✔ issue #10: reviewed recipients replace zero template placeholders before derivation validation (1.926324ms)
+✔ zero selected leftover receiver is still rejected at the policy boundary (0.237831ms)
+✔ programmatic zero selected receiver is refused instead of bypassing final SDK validation (0.818158ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 796.352262

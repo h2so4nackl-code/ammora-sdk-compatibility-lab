@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 4,
+  "status": "PATCH_SCOPE_AND_LOCAL_CONTROLS_PASS",
+  "scope": "Local patch applicability, reverse restoration and unsigned synthetic planning only. No upstream change, wallet, signing or operation. Local originDigest is evidence, not on-chain approval.",
+  "sourceRevision": "f3867bb41b34515b4b816641e19a657303497345",
+  "sourceSha256": "81f92c19baaab86c453ac60dd5d93e83cace73317d58edcb927216b7a613e616",
+  "patchSha256": "2610f32c4e74b9807979e92d363f1ebc83c322f4f4737461c272cd2e45b26f86",
+  "paths": [
+    "src/launch/team/policy.ts",
+    "tests/atomic-team.test.ts",
+    "tests/team-recipients.test.ts"
+  ],
+  "changes": [
+    {
+      "path": "src/launch/team/policy.ts",
+      "before": {
+        "sha256": "97db3d7f3dc3df4366316f1a070a46f5958fc3d51d6cb9f9311905ff0cc29eae",
+        "bytes": 5033
+      },
+      "after": {
+        "sha256": "ac819c123928787647f2a632bee76f0fb15f44c277d9ed5772024d221160d8a0",
+        "bytes": 5346
+      }
+    },
+    {
+      "path": "tests/atomic-team.test.ts",
+      "before": {
+        "sha256": "0e407552b96dd3a9c88a6ef9281307b11b0083c139bc01854f47318188ce8ed4",
+        "bytes": 4585
+      },
+      "after": {
+        "sha256": "c79ff5d709c4a9c95a8ac86a2f3bb06f24e5ed58d86b8f55c774806674700231",
+        "bytes": 5159
+      }
+    },
+    {
+      "path": "tests/team-recipients.test.ts",
+      "before": {
+        "sha256": "0bb6b6e366b2f84b7c755a912d315030d130f2d685f71bdda78a44cf1058f7fa",
+        "bytes": 5284
+      },
+      "after": {
+        "sha256": "8739051852668a70771d41a20276af9346a5d6f177d2137cac4014b4c7eda72b",
+        "bytes": 6619
+      }
+    }
+  ],
+  "reversedSourceSha256": "81f92c19baaab86c453ac60dd5d93e83cace73317d58edcb927216b7a613e616",
+  "wrongContextRefused": true,
+  "profiles": [
+    {
+      "id": "043",
+      "lockSha256": "211ed3dac5d8c6cff1ac53b6c49d3414cda5013bb75035576d4d76f1b510a989",
+      "installedSha256": "5184d441e99e4af0eb75fd51b6574c2ac75e87680424db040bc668ed027bdfc3",
+      "counts": {
+        "tests": 18,
+        "pass": 18,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "id": "044",
+      "lockSha256": "f36d702e731904812c873fc77aaad25674dc5cc36b5d95ca53d7cc016191dca7",
+      "installedSha256": "d00646afc6f3db9f5d656d60d1d8eec1295a958a9a7fbe074df19c550419501e",
+      "counts": {
+        "tests": 18,
+        "pass": 18,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    }
+  ],
+  "testsPassed": 36,
+  "observations": [
+    "Raw planner returns nested lockedBaseVesting by reference; the local isolated review boundary clones inputs and outputs.",
+    "Different template IDs/hashes can produce equivalent calldata and the same SDK reviewHash; the separate local originDigest binds template provenance without changing upstream reviewHash."
+  ]
+}

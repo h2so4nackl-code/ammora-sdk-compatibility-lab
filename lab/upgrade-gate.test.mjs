@@ -1,0 +1,24 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { mkdtemp, mkdir, writeFile, rm, symlink } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import {join} from "node:path";
+import {sha,sourceIdentity,diffDiagnostics,decide,markdown,normalizedDiagnostic} from "./upgrade-gate.mjs";
+const profile=(over={})=>({sdkVersion:"0.4.3",source:{sha256:"abc"},compilerVersion:"5.9.3",compilerSha256:"def",nonSdkLockSha256:"ghi",...over});
+const good={status:"pass",diagnostics:[]};
+const err={status:"errors",diagnostics:[{code:2305,category:"Error",file:"src/a.ts",line:1,column:2,message:"Missing export"}]};
+const witness=(over={})=>({baselineVersion:"0.4.3",candidateVersion:"0.4.4",compatibleAtCheckedSurface:true,missing:[],methodResults:[],...over});
+const cand=profile({sdkVersion:"0.4.4"});
+test("clean pinned comparison is scoped pass",()=>assert.equal(decide(profile(),cand,good,good,witness()).status,"PASS_CHECKED_SCOPE"));
+test("new compile error blocks",()=>assert.equal(decide(profile(),cand,good,err,witness()).status,"BLOCK_UPGRADE"));
+test("missing runtime API blocks even if TypeScript passes",()=>assert.equal(decide(profile(),cand,good,good,witness({compatibleAtCheckedSurface:false})).status,"BLOCK_UPGRADE"));
+test("changed source precludes attributing errors to SDK",()=>assert.deepEqual(decide(profile(),{...cand,source:{sha256:"other"}},good,err,witness()).blockers,["consumer source differs"]));
+test("changed compiler and dependency lock preclude comparison",()=>assert.deepEqual(decide(profile(),{...cand,compilerVersion:"6",nonSdkLockSha256:"xyz"},good,err,witness()).blockers,["compiler differs","other dependency locks differ"]));
+test("unclean baseline remains inconclusive, not regression",()=>assert.equal(decide(profile(),cand,err,err,witness()).status,"INCONCLUSIVE"));
+test("setup error is inconclusive, not successful",()=>assert.equal(decide(profile(),cand,good,{status:"setup-error",diagnostics:[]},witness()).status,"INCONCLUSIVE"));
+test("stale runtime witness cannot qualify a newer SDK",()=>assert.equal(decide(profile(),cand,good,good,witness({candidateVersion:"0.4.5"})).status,"INCONCLUSIVE"));
+test("different diagnostics on same source line remain distinguishable",()=>{const a=err.diagnostics[0],b={...a,message:"Other"};assert.deepEqual(diffDiagnostics([a],[a,b]),{introduced:[b],resolved:[],shared:[a]});});
+test("normalization redacts absolute profile path and keeps coordinates",()=>{const ts={DiagnosticCategory:{1:"Error"},flattenDiagnosticMessageText:m=>m};const root="/tmp/profile";const d={code:2305,category:1,file:{fileName:root+"/src/a.ts",getLineAndCharacterOfPosition:()=>({line:1,character:2})},start:4,messageText:root+"/node_modules/sdk"};assert.equal(normalizedDiagnostic(ts,d,root,[root]).message,"<profile>/node_modules/sdk");});
+// Use actual directories to test source manifest determinism and stale validation.
+test("source digest binds each file, ignoring package profile manifests",async()=>{const a=await mkdtemp(join(tmpdir(),"gate-src-"));try{for(const n of ["src","extensions","tests"])await mkdir(join(a,n));await writeFile(join(a,"src/a.ts"),"const a=1;");await writeFile(join(a,"tsconfig.json"),"{}");await writeFile(join(a,"package.json"),"{}");const start=await sourceIdentity(a);assert.equal(start.fileCount,2);await writeFile(join(a,"package.json"),'{"name":"other"}');assert.equal((await sourceIdentity(a)).sha256,start.sha256);await writeFile(join(a,"src/a.ts"),"const a=2;");assert.notEqual((await sourceIdentity(a)).sha256,start.sha256);}finally{await rm(a,{recursive:true,force:true})}});
+test("markdown presents explicit scope and failure, rather than a green label",()=>{const report={decision:{status:"BLOCK_UPGRADE",blockers:[]},baseline:profile(),candidate:cand,baseCompile:good,candidateCompile:err,diff:diffDiagnostics([],err.diagnostics),surface:witness()};const text=markdown(report);assert.match(text,/BLOCK_UPGRADE/);assert.match(text,/TS2305/);assert.match(text,/No SDK behavioral-equivalence/);});

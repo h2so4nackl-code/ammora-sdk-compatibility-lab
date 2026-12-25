@@ -1,0 +1,176 @@
+{
+  "status": "VERIFIED_REFERENCE_CONTENT",
+  "manifestFiles": 19,
+  "manifestSha256": "fa4e5fad6050fd7c1e6f6b355d36782ff352467f7ce5a33afd53f50388311ddf",
+  "semanticSha256": "853f76657f7bfb697fa18d2acc3722e5c41d3076837acea19361bec4792920e9",
+  "facts": {
+    "schemaVersion": 2,
+    "sourceRevision": "f3867bb41b34515b4b816641e19a657303497345",
+    "sourceSha256": "81f92c19baaab86c453ac60dd5d93e83cace73317d58edcb927216b7a613e616",
+    "profiles": {
+      "043": {
+        "lock": "211ed3dac5d8c6cff1ac53b6c49d3414cda5013bb75035576d4d76f1b510a989",
+        "installed": "5184d441e99e4af0eb75fd51b6574c2ac75e87680424db040bc668ed027bdfc3"
+      },
+      "044": {
+        "lock": "f36d702e731904812c873fc77aaad25674dc5cc36b5d95ca53d7cc016191dca7",
+        "installed": "d00646afc6f3db9f5d656d60d1d8eec1295a958a9a7fbe074df19c550419501e"
+      }
+    },
+    "host": {
+      "node": "v24.24.0",
+      "platform": "linux",
+      "arch": "x64"
+    },
+    "qualification": "PASS_REPRODUCED_REFERENCE",
+    "sdkUpgrade": "BLOCK_UPGRADE",
+    "counts": {
+      "labMjs": {
+        "tests": 38,
+        "pass": 38,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "snapshot": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "issue10Negative": {
+        "tests": 11,
+        "pass": 9,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "issue10-043": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "issue10-044": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "gate": {
+      "control": "PASS_CHECKED_SCOPE",
+      "upgrade": "BLOCK_UPGRADE",
+      "introducedDiagnostics": 8,
+      "missingExports": [
+        "@ammora-protocol/sdk#simulateAmmoraV4TerminalRecoveryAtBlock",
+        "@ammora-protocol/sdk#verifyGiwaSepoliaAutoRouteFeeVaultAtBlock"
+      ],
+      "changedMethods": [
+        {
+          "className": "AmmoraV4LaunchCurveClient",
+          "name": "inspectExactInputAtBlock",
+          "baselineType": "function",
+          "candidateType": "undefined"
+        }
+      ]
+    },
+    "diagnostics": [
+      {
+        "code": 18046,
+        "category": "Error",
+        "file": "src/launch/curve-quote.ts",
+        "line": 22,
+        "column": 10,
+        "message": "'sdk.inspectExactInputAtBlock' is of type 'unknown'."
+      },
+      {
+        "code": 2305,
+        "category": "Error",
+        "file": "src/launch/terminal-recovery.ts",
+        "line": 2,
+        "column": 35,
+        "message": "Module '\"@ammora-protocol/sdk\"' has no exported member 'simulateAmmoraV4TerminalRecoveryAtBlock'."
+      },
+      {
+        "code": 2305,
+        "category": "Error",
+        "file": "src/launch/verified-fee-vault.ts",
+        "line": 3,
+        "column": 39,
+        "message": "Module '\"@ammora-protocol/sdk\"' has no exported member 'verifyGiwaSepoliaAutoRouteFeeVaultAtBlock'."
+      },
+      {
+        "code": 2339,
+        "category": "Error",
+        "file": "src/launch/curve-plan.ts",
+        "line": 29,
+        "column": 61,
+        "message": "Property 'inspectExactInputAtBlock' does not exist on type 'AmmoraV4LaunchCurveClient'."
+      },
+      {
+        "code": 2339,
+        "category": "Error",
+        "file": "src/quickstart/safe-swap.ts",
+        "line": 58,
+        "column": 61,
+        "message": "Property 'inspectExactInputAtBlock' does not exist on type 'AmmoraV4LaunchCurveClient'."
+      },
+      {
+        "code": 2344,
+        "category": "Error",
+        "file": "src/launch/curve-quote.ts",
+        "line": 9,
+        "column": 40,
+        "message": "Type '\"inspectExactInputAtBlock\" | \"core\" | \"getStateAtBlock\"' does not satisfy the constraint 'keyof AmmoraV4LaunchCurveClient'.\n  Type '\"inspectExactInputAtBlock\"' is not assignable to type 'keyof AmmoraV4LaunchCurveClient'."
+      },
+      {
+        "code": 2345,
+        "category": "Error",
+        "file": "src/launch/quote-curve.ts",
+        "line": 48,
+        "column": 39,
+        "message": "Argument of type 'AmmoraV4LaunchCurveClient' is not assignable to parameter of type 'Pick<AmmoraV4LaunchCurveClient, \"inspectExactInputAtBlock\" | \"core\" | \"getStateAtBlock\">'.\n  Property 'inspectExactInputAtBlock' is missing in type 'AmmoraV4LaunchCurveClient' but required in type 'Pick<AmmoraV4LaunchCurveClient, \"inspectExactInputAtBlock\" | \"core\" | \"getStateAtBlock\">'."
+      },
+      {
+        "code": 2345,
+        "category": "Error",
+        "file": "tests/launchpad.test.ts",
+        "line": 56,
+        "column": 25,
+        "message": "Argument of type 'AmmoraV4LaunchCurveClient' is not assignable to parameter of type 'Pick<AmmoraV4LaunchCurveClient, \"inspectExactInputAtBlock\" | \"core\" | \"getStateAtBlock\">'.\n  Property 'inspectExactInputAtBlock' is missing in type 'AmmoraV4LaunchCurveClient' but required in type 'Pick<AmmoraV4LaunchCurveClient, \"inspectExactInputAtBlock\" | \"core\" | \"getStateAtBlock\">'."
+      }
+    ],
+    "replay": {
+      "schemaVersion": 1,
+      "snapshotSha256": "91832cca13266709595e9628a1fd89205f98f341bb62d0a0cf966e7ac151359c",
+      "blockNumber": "44825043",
+      "blockHash": "0x694ecd5451b7ff8245c5e5f49211052324063797da0f22e6e333bcf51c68bbc8",
+      "baselineSdk": "0.4.3",
+      "candidateSdk": "0.4.4",
+      "configs": 16,
+      "identicalRows": 43,
+      "comparedRows": 43,
+      "different": [],
+      "unresolvedRows": 0,
+      "status": "MATCH_CHECKED_ROWS",
+      "scope": "Offline comparison only; matching rejected or disabled cases do not qualify deployment.",
+      "histogram": {
+        "BOTH_REJECT": 20,
+        "UNSUPPORTED_MODE": 3,
+        "DISABLED": 4,
+        "UNCHANGED_PASS": 16
+      }
+    },
+    "replayRowsSha256": "d2d6184673dab116a62e3c974417dee5faf192ef1d69be4f3ccf4573c95ef887"
+  },
+  "scope": "Integrity and consistency against pinned fixture, not signature/authenticity or a new execution."
+}

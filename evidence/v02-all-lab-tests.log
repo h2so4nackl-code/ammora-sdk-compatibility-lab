@@ -1,0 +1,42 @@
+✔ same rows can agree despite different SDK versions (1.235184ms)
+✔ changed rejection reason remains a difference (0.575529ms)
+✔ different block or digest cannot be compared (0.484125ms)
+✔ duplicate rows are rejected rather than hiding discrepancies (0.163091ms)
+✔ missing entire Config coverage is an error (0.11553ms)
+✔ same read failure is inconclusive, not success (0.16224ms)
+✔ additional sample is a difference, not another Config (0.217952ms)
+✔ runtime aliases and type-only imports are distinguished (5.473712ms)
+✔ removed export is detected and source coordinates deduplicated (0.343477ms)
+✔ method removal is detected separately (0.216991ms)
+✔ unchanged checked surface passes with no claims outside scope (0.151093ms)
+✔ already missing is not a new regression, but blocks compatibility (0.148659ms)
+✔ changed runtime kind is flagged (0.172515ms)
+✔ lossless BigInt encoding preserves ordinary decimal strings (1.580363ms)
+✔ any accidental edit to payload stops replay (0.538105ms)
+✔ digest is not a waiver of schema validation (0.400461ms)
+✔ duplicate IDs cannot silently double report (0.212544ms)
+✔ missing records and mismatched id are rejected (0.228087ms)
+✔ explicit read errors remain records rather than silently disappear (0.103883ms)
+✔ numeric tags require canonical bounded decimal strings (0.281486ms)
+✔ unsafe JSON property names are rejected (0.233325ms)
+✔ valid capture has exact identity and snapshot coverage (0.376075ms)
+✔ clean pinned comparison is scoped pass (0.94157ms)
+✔ new compile error blocks (0.151885ms)
+✔ missing runtime API blocks even if TypeScript passes (0.117163ms)
+✔ changed source precludes attributing errors to SDK (0.48787ms)
+✔ changed compiler and dependency lock preclude comparison (0.148219ms)
+✔ unclean baseline remains inconclusive, not regression (0.104404ms)
+✔ setup error is inconclusive, not successful (0.112286ms)
+✔ stale runtime witness cannot qualify a newer SDK (0.105215ms)
+✔ different diagnostics on same source line remain distinguishable (0.33857ms)
+✔ normalization redacts absolute profile path and keeps coordinates (0.464846ms)
+✔ source digest binds each file, ignoring package profile manifests (22.30954ms)
+✔ markdown presents explicit scope and failure, rather than a green label (0.791719ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 901.06942

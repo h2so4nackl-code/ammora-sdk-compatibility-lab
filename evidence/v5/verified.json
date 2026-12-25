@@ -1,0 +1,8 @@
+{
+  "status": "VERIFIED_COMPLETE_REPORT",
+  "sdkUpgrade": "BLOCK_UPGRADE",
+  "semanticSha256": "853f76657f7bfb697fa18d2acc3722e5c41d3076837acea19361bec4792920e9",
+  "files": 38,
+  "totalTests": 168,
+  "expectedFailures": 2
+}

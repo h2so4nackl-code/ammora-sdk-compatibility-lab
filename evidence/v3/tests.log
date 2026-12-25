@@ -1,0 +1,22 @@
+✔ generated declaration probe has no executable method calls (1.053346ms)
+✔ capability spec refuses malformed names and repeated members (0.377768ms)
+✔ runtime accessor is never invoked (0.138895ms)
+✔ runtime member inspection detects absent methods and inherited methods (0.10836ms)
+✔ present matrix remains explicitly scoped, not deployment ready (0.889094ms)
+✔ absent candidate capability blocks only checked workflow (0.709769ms)
+✔ missing baseline makes comparison inconclusive (0.208228ms)
+✔ type signature drift requires review but not a proven breaking execution (0.359351ms)
+✔ type-check error cannot pass even if runtime member exists (0.259604ms)
+✔ missing member witness and mismatched digest are refused (0.382295ms)
+✔ wrong package version cannot qualify matrix (0.227296ms)
+✔ namespace export inventory distinguishes removal, addition and type difference (0.172565ms)
+✔ actual 33-member matrix reproduces three known unavailable APIs (7.858939ms)
+✔ actual probe signatures use normalized install paths (2.778014ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 90.07857

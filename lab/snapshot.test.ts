@@ -1,0 +1,14 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {envelope,readEnvelope,validateCapture} from "./snapshot.js";
+const expected={chainId:91342,registry:"0x"+"1".repeat(40),slot:"giwa"};
+const cap=()=>({schemaVersion:1,...expected,blockNumber:4n,blockHash:"0x"+"a".repeat(64),nextConfigId:2n,ids:[1n],records:[{id:1n,kind:"snapshot",snapshot:{configId:1n,configHash:"0x"+"b".repeat(64),enabled:true,config:{raw:2n**90n},segments:[]}}]});
+test("lossless BigInt encoding preserves ordinary decimal strings",()=>{const v={raw:2n**90n,text:"1000",value:0};assert.deepEqual(readEnvelope(JSON.stringify(envelope(v))).data,v);});
+test("any accidental edit to payload stops replay",()=>{const e=envelope(cap());e.payload=e.payload.replace("giwa","other");assert.throws(()=>readEnvelope(JSON.stringify(e)),/integrity/);});
+test("digest is not a waiver of schema validation",()=>{const e=envelope({...cap(),chainId:1});const data=readEnvelope(JSON.stringify(e)).data;assert.throws(()=>validateCapture(data,expected),/chain/);});
+test("duplicate IDs cannot silently double report",()=>{const c=cap();c.ids.push(1n);c.records.push(c.records[0]!);assert.throws(()=>validateCapture(c,expected),/Duplicate/);});
+test("missing records and mismatched id are rejected",()=>{const c=cap();c.records=[];assert.throws(()=>validateCapture(c,expected),/coverage/);const d=cap();d.records[0]!.snapshot.configId=3n;assert.throws(()=>validateCapture(d,expected),/Invalid captured/);});
+test("explicit read errors remain records rather than silently disappear",()=>{const c={...cap(),records:[{id:1n,kind:"read-error",reason:"RPC unavailable"}]};assert.deepEqual(validateCapture(c,expected).records,c.records);});
+test("numeric tags require canonical bounded decimal strings",()=>{for(const t of ["01","1e3","-0","1".repeat(101)])assert.throws(()=>readEnvelope(JSON.stringify(envelope({x:{$bigint:t}}))),/Invalid bigint/);});
+test("unsafe JSON property names are rejected",()=>{const data=JSON.parse('{"__proto__":{"bad":true}}');assert.throws(()=>readEnvelope(JSON.stringify(envelope(data))),/Unsafe/);});
+test("valid capture has exact identity and snapshot coverage",()=>{const c=cap();assert.deepEqual(validateCapture(readEnvelope(JSON.stringify(envelope(c))).data,expected),c);});

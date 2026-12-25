@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 2,
+  "publicSDK": "0.3.9",
+  "source": "@ammora-protocol/sdk",
+  "implementation": "Official @ammora-protocol/sdk exports",
+  "adapterSHA256": "8d9555215a5bfaca8ad4a6d302c7db55c92dca8abab380452da0763bfecb2c6b",
+  "sdkArchiveSHA256": "c07db2b89c3f13292f40f7cf89236dca82e0c575ae175776f73072e56e593fb3",
+  "sdkIntegrity": "sha512-+0zBuXCNpa62oy5hmGx4w/jGnqxIedPTCuIrICWcpWfjVUAAGluo78MSHHxh6pORpkpc4gowtjOn4TIgepCY3Q==",
+  "published": true
+}

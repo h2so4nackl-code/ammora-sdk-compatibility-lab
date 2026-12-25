@@ -1,0 +1,46 @@
+✔ same rows can agree despite different SDK versions (1.087376ms)
+✔ changed rejection reason remains a difference (0.531966ms)
+✔ different block or digest cannot be compared (0.407112ms)
+✔ duplicate rows are rejected rather than hiding discrepancies (0.127818ms)
+✔ missing entire Config coverage is an error (0.131855ms)
+✔ same read failure is inconclusive, not success (0.126967ms)
+✔ additional sample is a difference, not another Config (0.158955ms)
+✔ runtime aliases and type-only imports are distinguished (4.784274ms)
+✔ removed export is detected and source coordinates deduplicated (0.244371ms)
+✔ method removal is detected separately (0.246023ms)
+✔ unchanged checked surface passes with no claims outside scope (0.112075ms)
+✔ already missing is not a new regression, but blocks compatibility (0.142841ms)
+✔ changed runtime kind is flagged (0.105986ms)
+✔ clean pinned comparison is scoped pass (0.997322ms)
+✔ new compile error blocks (0.125646ms)
+✔ missing runtime API blocks even if TypeScript passes (0.106106ms)
+✔ changed source precludes attributing errors to SDK (0.624722ms)
+✔ changed compiler and dependency lock preclude comparison (0.139667ms)
+✔ unclean baseline remains inconclusive, not regression (0.135891ms)
+✔ setup error is inconclusive, not successful (0.075721ms)
+✔ stale runtime witness cannot qualify a newer SDK (0.08769ms)
+✔ different diagnostics on same source line remain distinguishable (0.472628ms)
+✔ normalization redacts absolute profile path and keeps coordinates (0.416886ms)
+✔ source digest binds each file, ignoring package profile manifests (18.821801ms)
+✔ markdown presents explicit scope and failure, rather than a green label (0.658562ms)
+✔ full package tree hash catches changed transitive implementation (12.267873ms)
+✔ unlocked package refuses inventory (2.204815ms)
+✔ missing locked package refuses inventory (2.004069ms)
+✔ version change refuses inventory (2.446383ms)
+✔ package symlink cannot hide outside artifact (2.247349ms)
+✔ source tree identity includes prior untracked data files (3.762646ms)
+✔ conditional optional packages do not pollute current platform coverage (1.046546ms)
+✔ nested lock or missing integrity cannot qualify exact artifact (0.237641ms)
+✔ intentional negative tests have precise counts (0.832579ms)
+✔ incomplete or duplicated summary is refused (0.403936ms)
+✔ blocked reference cannot be reported as a successful SDK upgrade (0.261776ms)
+✔ equal malformed replay rows do not count as evidence (0.373662ms)
+✔ guard denies fetch, sockets, HTTP and DNS before any network call (1.270346ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 317.081293

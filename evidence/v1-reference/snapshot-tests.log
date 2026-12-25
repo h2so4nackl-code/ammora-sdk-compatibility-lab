@@ -1,0 +1,17 @@
+✔ lossless BigInt encoding preserves ordinary decimal strings (1.40137ms)
+✔ any accidental edit to payload stops replay (0.557133ms)
+✔ digest is not a waiver of schema validation (0.347293ms)
+✔ duplicate IDs cannot silently double report (0.179435ms)
+✔ missing records and mismatched id are rejected (0.160346ms)
+✔ explicit read errors remain records rather than silently disappear (0.267625ms)
+✔ numeric tags require canonical bounded decimal strings (0.308115ms)
+✔ unsafe JSON property names are rejected (0.197482ms)
+✔ valid capture has exact identity and snapshot coverage (0.387953ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 188.674123

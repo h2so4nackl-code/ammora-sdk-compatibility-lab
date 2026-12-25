@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "scope": "Runtime named imports and selected prototype methods; not an audit or complete API/behavior/typecheck. Type-only imports, dynamic usage and unlisted methods are excluded.",
+  "files": 326,
+  "baselineVersion": "0.4.3",
+  "candidateVersion": "0.4.3",
+  "baselineArtifacts": {
+    "@ammora-protocol/sdk": {
+      "relativePath": "dist/index.js",
+      "sha256": "49b06da2188436c616edd58c0e2b461880920ccf99d2d1eb5561a800f0760db7"
+    },
+    "@ammora-protocol/sdk/integrate": {
+      "relativePath": "dist/integrate.js",
+      "sha256": "7c3591ccbcafc183b04a9b5d71618c5b3141899616da0764610c7d4dfdc8afd5"
+    },
+    "@ammora-protocol/sdk/partner": {
+      "relativePath": "dist/partner.js",
+      "sha256": "757f7f5054fcc9af9de823249a75da46912f9b0c64eec0d0e2c2e967c66e08bb"
+    }
+  },
+  "candidateArtifacts": {
+    "@ammora-protocol/sdk": {
+      "relativePath": "dist/index.js",
+      "sha256": "49b06da2188436c616edd58c0e2b461880920ccf99d2d1eb5561a800f0760db7"
+    },
+    "@ammora-protocol/sdk/integrate": {
+      "relativePath": "dist/integrate.js",
+      "sha256": "7c3591ccbcafc183b04a9b5d71618c5b3141899616da0764610c7d4dfdc8afd5"
+    },
+    "@ammora-protocol/sdk/partner": {
+      "relativePath": "dist/partner.js",
+      "sha256": "757f7f5054fcc9af9de823249a75da46912f9b0c64eec0d0e2c2e967c66e08bb"
+    }
+  },
+  "distinctRuntimeImports": 186,
+  "missing": [],
+  "alreadyMissing": [],
+  "typeChanges": [],
+  "methodResults": [
+    {
+      "className": "AmmoraV4LaunchCurveClient",
+      "name": "inspectExactInputAtBlock",
+      "baselineType": "function",
+      "candidateType": "function"
+    }
+  ],
+  "compatibleAtCheckedSurface": true
+}

@@ -1,0 +1,2864 @@
+{
+  "version": "20.0.0",
+  "sourceRevision": "f3867bb41b34515b4b816641e19a657303497345",
+  "dependencies": {
+    "profiles": [
+      {
+        "nodes": {
+          "@adraffy/ens-normalize": "1.11.1",
+          "@ammora-protocol/math": "0.3.0",
+          "@ammora-protocol/sdk": "0.4.3",
+          "@esbuild/linux-x64": "0.28.2",
+          "@noble/ciphers": "1.3.0",
+          "@noble/curves": "1.9.1",
+          "@noble/hashes": "1.8.0",
+          "@scure/base": "1.2.6",
+          "@scure/bip32": "1.7.0",
+          "@scure/bip39": "1.6.0",
+          "@types/node": "22.20.1",
+          "abitype": "1.2.3",
+          "dotenv": "16.6.1",
+          "esbuild": "0.28.2",
+          "eventemitter3": "5.0.1",
+          "isows": "1.0.7",
+          "ox": "0.14.33",
+          "tsx": "4.23.12",
+          "typescript": "5.9.3",
+          "undici-types": "6.21.0",
+          "viem": "2.55.18",
+          "ws": "8.21.0"
+        },
+        "edges": [
+          {
+            "from": "@ammora-protocol/sdk",
+            "to": "@ammora-protocol/math",
+            "kind": "required",
+            "range": "0.3.0",
+            "installed": "0.3.0"
+          },
+          {
+            "from": "@ammora-protocol/sdk",
+            "to": "viem",
+            "kind": "required",
+            "range": "^2.33.0",
+            "installed": "2.55.18"
+          },
+          {
+            "from": "@noble/curves",
+            "to": "@noble/hashes",
+            "kind": "required",
+            "range": "1.8.0",
+            "installed": "1.8.0"
+          },
+          {
+            "from": "@scure/bip32",
+            "to": "@noble/curves",
+            "kind": "required",
+            "range": "~1.9.0",
+            "installed": "1.9.1"
+          },
+          {
+            "from": "@scure/bip32",
+            "to": "@noble/hashes",
+            "kind": "required",
+            "range": "~1.8.0",
+            "installed": "1.8.0"
+          },
+          {
+            "from": "@scure/bip32",
+            "to": "@scure/base",
+            "kind": "required",
+            "range": "~1.2.5",
+            "installed": "1.2.6"
+          },
+          {
+            "from": "@scure/bip39",
+            "to": "@noble/hashes",
+            "kind": "required",
+            "range": "~1.8.0",
+            "installed": "1.8.0"
+          },
+          {
+            "from": "@scure/bip39",
+            "to": "@scure/base",
+            "kind": "required",
+            "range": "~1.2.5",
+            "installed": "1.2.6"
+          },
+          {
+            "from": "@types/node",
+            "to": "undici-types",
+            "kind": "required",
+            "range": "~6.21.0",
+            "installed": "6.21.0"
+          },
+          {
+            "from": "abitype",
+            "to": "typescript",
+            "kind": "peer",
+            "range": ">=5.0.4",
+            "installed": "5.9.3"
+          },
+          {
+            "from": "abitype",
+            "to": "zod",
+            "kind": "peer",
+            "range": "^3.22.0 || ^4.0.0",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/aix-ppc64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/android-arm",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/android-arm64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/android-x64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/darwin-arm64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/darwin-x64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/freebsd-arm64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/freebsd-x64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/linux-arm",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/linux-arm64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/linux-ia32",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/linux-loong64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/linux-mips64el",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/linux-ppc64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/linux-riscv64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/linux-s390x",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/linux-x64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": "0.28.2"
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/netbsd-arm64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/netbsd-x64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/openbsd-arm64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/openbsd-x64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/openharmony-arm64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/sunos-x64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/win32-arm64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/win32-ia32",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/win32-x64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "isows",
+            "to": "ws",
+            "kind": "peer",
+            "range": "*",
+            "installed": "8.21.0"
+          },
+          {
+            "from": "ox",
+            "to": "@adraffy/ens-normalize",
+            "kind": "required",
+            "range": "^1.11.0",
+            "installed": "1.11.1"
+          },
+          {
+            "from": "ox",
+            "to": "@noble/ciphers",
+            "kind": "required",
+            "range": "^1.3.0",
+            "installed": "1.3.0"
+          },
+          {
+            "from": "ox",
+            "to": "@noble/curves",
+            "kind": "required",
+            "range": "1.9.1",
+            "installed": "1.9.1"
+          },
+          {
+            "from": "ox",
+            "to": "@noble/hashes",
+            "kind": "required",
+            "range": "^1.8.0",
+            "installed": "1.8.0"
+          },
+          {
+            "from": "ox",
+            "to": "@scure/bip32",
+            "kind": "required",
+            "range": "^1.7.0",
+            "installed": "1.7.0"
+          },
+          {
+            "from": "ox",
+            "to": "@scure/bip39",
+            "kind": "required",
+            "range": "^1.6.0",
+            "installed": "1.6.0"
+          },
+          {
+            "from": "ox",
+            "to": "abitype",
+            "kind": "required",
+            "range": "^1.2.3",
+            "installed": "1.2.3"
+          },
+          {
+            "from": "ox",
+            "to": "eventemitter3",
+            "kind": "required",
+            "range": "5.0.1",
+            "installed": "5.0.1"
+          },
+          {
+            "from": "ox",
+            "to": "typescript",
+            "kind": "peer",
+            "range": ">=5.4.0",
+            "installed": "5.9.3"
+          },
+          {
+            "from": "tsx",
+            "to": "esbuild",
+            "kind": "required",
+            "range": "~0.28.0",
+            "installed": "0.28.2"
+          },
+          {
+            "from": "tsx",
+            "to": "fsevents",
+            "kind": "optional",
+            "range": "~2.3.3",
+            "installed": null
+          },
+          {
+            "from": "viem",
+            "to": "@noble/curves",
+            "kind": "required",
+            "range": "1.9.1",
+            "installed": "1.9.1"
+          },
+          {
+            "from": "viem",
+            "to": "@noble/hashes",
+            "kind": "required",
+            "range": "1.8.0",
+            "installed": "1.8.0"
+          },
+          {
+            "from": "viem",
+            "to": "@scure/bip32",
+            "kind": "required",
+            "range": "1.7.0",
+            "installed": "1.7.0"
+          },
+          {
+            "from": "viem",
+            "to": "@scure/bip39",
+            "kind": "required",
+            "range": "1.6.0",
+            "installed": "1.6.0"
+          },
+          {
+            "from": "viem",
+            "to": "abitype",
+            "kind": "required",
+            "range": "1.2.3",
+            "installed": "1.2.3"
+          },
+          {
+            "from": "viem",
+            "to": "isows",
+            "kind": "required",
+            "range": "1.0.7",
+            "installed": "1.0.7"
+          },
+          {
+            "from": "viem",
+            "to": "ox",
+            "kind": "required",
+            "range": "0.14.33",
+            "installed": "0.14.33"
+          },
+          {
+            "from": "viem",
+            "to": "ws",
+            "kind": "required",
+            "range": "8.21.0",
+            "installed": "8.21.0"
+          },
+          {
+            "from": "viem",
+            "to": "typescript",
+            "kind": "peer",
+            "range": ">=5.0.4",
+            "installed": "5.9.3"
+          },
+          {
+            "from": "ws",
+            "to": "bufferutil",
+            "kind": "peer",
+            "range": "^4.0.1",
+            "installed": null
+          },
+          {
+            "from": "ws",
+            "to": "utf-8-validate",
+            "kind": "peer",
+            "range": ">=5.0.2",
+            "installed": null
+          }
+        ]
+      },
+      {
+        "nodes": {
+          "@adraffy/ens-normalize": "1.11.1",
+          "@ammora-protocol/math": "0.3.0",
+          "@ammora-protocol/sdk": "0.4.4",
+          "@esbuild/linux-x64": "0.28.2",
+          "@noble/ciphers": "1.3.0",
+          "@noble/curves": "1.9.1",
+          "@noble/hashes": "1.8.0",
+          "@scure/base": "1.2.6",
+          "@scure/bip32": "1.7.0",
+          "@scure/bip39": "1.6.0",
+          "@types/node": "22.20.1",
+          "abitype": "1.2.3",
+          "dotenv": "16.6.1",
+          "esbuild": "0.28.2",
+          "eventemitter3": "5.0.1",
+          "isows": "1.0.7",
+          "ox": "0.14.33",
+          "tsx": "4.23.12",
+          "typescript": "5.9.3",
+          "undici-types": "6.21.0",
+          "viem": "2.55.18",
+          "ws": "8.21.0"
+        },
+        "edges": [
+          {
+            "from": "@ammora-protocol/sdk",
+            "to": "@ammora-protocol/math",
+            "kind": "required",
+            "range": "0.3.0",
+            "installed": "0.3.0"
+          },
+          {
+            "from": "@ammora-protocol/sdk",
+            "to": "viem",
+            "kind": "required",
+            "range": "^2.33.0",
+            "installed": "2.55.18"
+          },
+          {
+            "from": "@noble/curves",
+            "to": "@noble/hashes",
+            "kind": "required",
+            "range": "1.8.0",
+            "installed": "1.8.0"
+          },
+          {
+            "from": "@scure/bip32",
+            "to": "@noble/curves",
+            "kind": "required",
+            "range": "~1.9.0",
+            "installed": "1.9.1"
+          },
+          {
+            "from": "@scure/bip32",
+            "to": "@noble/hashes",
+            "kind": "required",
+            "range": "~1.8.0",
+            "installed": "1.8.0"
+          },
+          {
+            "from": "@scure/bip32",
+            "to": "@scure/base",
+            "kind": "required",
+            "range": "~1.2.5",
+            "installed": "1.2.6"
+          },
+          {
+            "from": "@scure/bip39",
+            "to": "@noble/hashes",
+            "kind": "required",
+            "range": "~1.8.0",
+            "installed": "1.8.0"
+          },
+          {
+            "from": "@scure/bip39",
+            "to": "@scure/base",
+            "kind": "required",
+            "range": "~1.2.5",
+            "installed": "1.2.6"
+          },
+          {
+            "from": "@types/node",
+            "to": "undici-types",
+            "kind": "required",
+            "range": "~6.21.0",
+            "installed": "6.21.0"
+          },
+          {
+            "from": "abitype",
+            "to": "typescript",
+            "kind": "peer",
+            "range": ">=5.0.4",
+            "installed": "5.9.3"
+          },
+          {
+            "from": "abitype",
+            "to": "zod",
+            "kind": "peer",
+            "range": "^3.22.0 || ^4.0.0",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/aix-ppc64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/android-arm",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/android-arm64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/android-x64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/darwin-arm64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/darwin-x64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/freebsd-arm64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/freebsd-x64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/linux-arm",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/linux-arm64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/linux-ia32",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/linux-loong64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/linux-mips64el",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/linux-ppc64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/linux-riscv64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/linux-s390x",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/linux-x64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": "0.28.2"
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/netbsd-arm64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/netbsd-x64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/openbsd-arm64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/openbsd-x64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/openharmony-arm64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/sunos-x64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/win32-arm64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/win32-ia32",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "esbuild",
+            "to": "@esbuild/win32-x64",
+            "kind": "optional",
+            "range": "0.28.2",
+            "installed": null
+          },
+          {
+            "from": "isows",
+            "to": "ws",
+            "kind": "peer",
+            "range": "*",
+            "installed": "8.21.0"
+          },
+          {
+            "from": "ox",
+            "to": "@adraffy/ens-normalize",
+            "kind": "required",
+            "range": "^1.11.0",
+            "installed": "1.11.1"
+          },
+          {
+            "from": "ox",
+            "to": "@noble/ciphers",
+            "kind": "required",
+            "range": "^1.3.0",
+            "installed": "1.3.0"
+          },
+          {
+            "from": "ox",
+            "to": "@noble/curves",
+            "kind": "required",
+            "range": "1.9.1",
+            "installed": "1.9.1"
+          },
+          {
+            "from": "ox",
+            "to": "@noble/hashes",
+            "kind": "required",
+            "range": "^1.8.0",
+            "installed": "1.8.0"
+          },
+          {
+            "from": "ox",
+            "to": "@scure/bip32",
+            "kind": "required",
+            "range": "^1.7.0",
+            "installed": "1.7.0"
+          },
+          {
+            "from": "ox",
+            "to": "@scure/bip39",
+            "kind": "required",
+            "range": "^1.6.0",
+            "installed": "1.6.0"
+          },
+          {
+            "from": "ox",
+            "to": "abitype",
+            "kind": "required",
+            "range": "^1.2.3",
+            "installed": "1.2.3"
+          },
+          {
+            "from": "ox",
+            "to": "eventemitter3",
+            "kind": "required",
+            "range": "5.0.1",
+            "installed": "5.0.1"
+          },
+          {
+            "from": "ox",
+            "to": "typescript",
+            "kind": "peer",
+            "range": ">=5.4.0",
+            "installed": "5.9.3"
+          },
+          {
+            "from": "tsx",
+            "to": "esbuild",
+            "kind": "required",
+            "range": "~0.28.0",
+            "installed": "0.28.2"
+          },
+          {
+            "from": "tsx",
+            "to": "fsevents",
+            "kind": "optional",
+            "range": "~2.3.3",
+            "installed": null
+          },
+          {
+            "from": "viem",
+            "to": "@noble/curves",
+            "kind": "required",
+            "range": "1.9.1",
+            "installed": "1.9.1"
+          },
+          {
+            "from": "viem",
+            "to": "@noble/hashes",
+            "kind": "required",
+            "range": "1.8.0",
+            "installed": "1.8.0"
+          },
+          {
+            "from": "viem",
+            "to": "@scure/bip32",
+            "kind": "required",
+            "range": "1.7.0",
+            "installed": "1.7.0"
+          },
+          {
+            "from": "viem",
+            "to": "@scure/bip39",
+            "kind": "required",
+            "range": "1.6.0",
+            "installed": "1.6.0"
+          },
+          {
+            "from": "viem",
+            "to": "abitype",
+            "kind": "required",
+            "range": "1.2.3",
+            "installed": "1.2.3"
+          },
+          {
+            "from": "viem",
+            "to": "isows",
+            "kind": "required",
+            "range": "1.0.7",
+            "installed": "1.0.7"
+          },
+          {
+            "from": "viem",
+            "to": "ox",
+            "kind": "required",
+            "range": "0.14.33",
+            "installed": "0.14.33"
+          },
+          {
+            "from": "viem",
+            "to": "ws",
+            "kind": "required",
+            "range": "8.21.0",
+            "installed": "8.21.0"
+          },
+          {
+            "from": "viem",
+            "to": "typescript",
+            "kind": "peer",
+            "range": ">=5.0.4",
+            "installed": "5.9.3"
+          },
+          {
+            "from": "ws",
+            "to": "bufferutil",
+            "kind": "peer",
+            "range": "^4.0.1",
+            "installed": null
+          },
+          {
+            "from": "ws",
+            "to": "utf-8-validate",
+            "kind": "peer",
+            "range": ">=5.0.2",
+            "installed": null
+          }
+        ]
+      }
+    ],
+    "delta": []
+  },
+  "notices": {
+    "profiles": [
+      {
+        "@adraffy/ens-normalize": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1077,
+              "sha256": "3b458813ab3316b16bf004c4201d4a0583cf615514422dabf4d7c025988d613d"
+            }
+          }
+        },
+        "@ammora-protocol/math": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1068,
+              "sha256": "d238d9406683d829c02dd051372ea95783672a7087aa63555a4e946a2c52fc67"
+            },
+            "THIRD_PARTY_NOTICES.md": {
+              "bytes": 1265,
+              "sha256": "59013341e9d4f68e6b56b9806fef0f7989e4f5ad3b1a388c0389bd666479515a"
+            }
+          }
+        },
+        "@ammora-protocol/sdk": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1068,
+              "sha256": "d238d9406683d829c02dd051372ea95783672a7087aa63555a4e946a2c52fc67"
+            },
+            "THIRD_PARTY_NOTICES.md": {
+              "bytes": 1265,
+              "sha256": "59013341e9d4f68e6b56b9806fef0f7989e4f5ad3b1a388c0389bd666479515a"
+            }
+          }
+        },
+        "@esbuild/linux-x64": {
+          "declared": "MIT",
+          "files": {}
+        },
+        "@noble/ciphers": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1161,
+              "sha256": "f36671a5487c9c5050efacb58011c37c24c55a889803cb036cf9d9a6347c1e2d"
+            }
+          }
+        },
+        "@noble/curves": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1109,
+              "sha256": "4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec"
+            }
+          }
+        },
+        "@noble/hashes": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1109,
+              "sha256": "4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec"
+            }
+          }
+        },
+        "@scure/base": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1110,
+              "sha256": "3239e134eb6e6d64538ca76498c7fcb08a395249dd9d4af9927bf6d0169ee429"
+            }
+          }
+        },
+        "@scure/bip32": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1122,
+              "sha256": "1565efd0ec4580bfaa96c7eeaaa9af3791baa1cc562c3bde62d0a055910b9ec7"
+            }
+          }
+        },
+        "@scure/bip39": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1122,
+              "sha256": "1565efd0ec4580bfaa96c7eeaaa9af3791baa1cc562c3bde62d0a055910b9ec7"
+            }
+          }
+        },
+        "@types/node": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1141,
+              "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+            }
+          }
+        },
+        "abitype": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1074,
+              "sha256": "e7f5360a60628940fee8653802d7221d2b9575e26268be2a3a2fdbc04aa84321"
+            }
+          }
+        },
+        "dotenv": {
+          "declared": "BSD-2-Clause",
+          "files": {
+            "LICENSE": {
+              "bytes": 1294,
+              "sha256": "74b629b24865e1e83c5277ee84590b7937644d6fd959d0c7bdce758676cd2ced"
+            }
+          }
+        },
+        "esbuild": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE.md": {
+              "bytes": 1069,
+              "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681"
+            }
+          }
+        },
+        "eventemitter3": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1082,
+              "sha256": "3aecc12b1cb28832b5f65ab64291de96568c3f236a74d646281b4491f7bcadbf"
+            }
+          }
+        },
+        "isows": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1074,
+              "sha256": "091d17ae5f625ffeb381e7109daaf6c492dd32502d612d8ecd24e2ddf6d16b74"
+            }
+          }
+        },
+        "ox": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1068,
+              "sha256": "84ecb61c470de66e88a79c7d0ee8ce068e743693a4c249017545b4c8d4f9984d"
+            }
+          }
+        },
+        "tsx": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1088,
+              "sha256": "8dded67841a9261a622c739fb61c81785e93765de852828ceeb9403d20a74581"
+            }
+          }
+        },
+        "typescript": {
+          "declared": "Apache-2.0",
+          "files": {
+            "LICENSE.txt": {
+              "bytes": 9197,
+              "sha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47"
+            }
+          }
+        },
+        "undici-types": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1090,
+              "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27"
+            }
+          }
+        },
+        "viem": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1074,
+              "sha256": "091d17ae5f625ffeb381e7109daaf6c492dd32502d612d8ecd24e2ddf6d16b74"
+            }
+          }
+        },
+        "ws": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1183,
+              "sha256": "2b29dcfe0d6471f7e8c92c5fb38c9f93edee10330937055440192f1832b1ecef"
+            }
+          }
+        }
+      },
+      {
+        "@adraffy/ens-normalize": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1077,
+              "sha256": "3b458813ab3316b16bf004c4201d4a0583cf615514422dabf4d7c025988d613d"
+            }
+          }
+        },
+        "@ammora-protocol/math": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1068,
+              "sha256": "d238d9406683d829c02dd051372ea95783672a7087aa63555a4e946a2c52fc67"
+            },
+            "THIRD_PARTY_NOTICES.md": {
+              "bytes": 1265,
+              "sha256": "59013341e9d4f68e6b56b9806fef0f7989e4f5ad3b1a388c0389bd666479515a"
+            }
+          }
+        },
+        "@ammora-protocol/sdk": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1068,
+              "sha256": "d238d9406683d829c02dd051372ea95783672a7087aa63555a4e946a2c52fc67"
+            },
+            "THIRD_PARTY_NOTICES.md": {
+              "bytes": 1265,
+              "sha256": "59013341e9d4f68e6b56b9806fef0f7989e4f5ad3b1a388c0389bd666479515a"
+            }
+          }
+        },
+        "@esbuild/linux-x64": {
+          "declared": "MIT",
+          "files": {}
+        },
+        "@noble/ciphers": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1161,
+              "sha256": "f36671a5487c9c5050efacb58011c37c24c55a889803cb036cf9d9a6347c1e2d"
+            }
+          }
+        },
+        "@noble/curves": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1109,
+              "sha256": "4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec"
+            }
+          }
+        },
+        "@noble/hashes": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1109,
+              "sha256": "4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec"
+            }
+          }
+        },
+        "@scure/base": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1110,
+              "sha256": "3239e134eb6e6d64538ca76498c7fcb08a395249dd9d4af9927bf6d0169ee429"
+            }
+          }
+        },
+        "@scure/bip32": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1122,
+              "sha256": "1565efd0ec4580bfaa96c7eeaaa9af3791baa1cc562c3bde62d0a055910b9ec7"
+            }
+          }
+        },
+        "@scure/bip39": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1122,
+              "sha256": "1565efd0ec4580bfaa96c7eeaaa9af3791baa1cc562c3bde62d0a055910b9ec7"
+            }
+          }
+        },
+        "@types/node": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1141,
+              "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+            }
+          }
+        },
+        "abitype": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1074,
+              "sha256": "e7f5360a60628940fee8653802d7221d2b9575e26268be2a3a2fdbc04aa84321"
+            }
+          }
+        },
+        "dotenv": {
+          "declared": "BSD-2-Clause",
+          "files": {
+            "LICENSE": {
+              "bytes": 1294,
+              "sha256": "74b629b24865e1e83c5277ee84590b7937644d6fd959d0c7bdce758676cd2ced"
+            }
+          }
+        },
+        "esbuild": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE.md": {
+              "bytes": 1069,
+              "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681"
+            }
+          }
+        },
+        "eventemitter3": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1082,
+              "sha256": "3aecc12b1cb28832b5f65ab64291de96568c3f236a74d646281b4491f7bcadbf"
+            }
+          }
+        },
+        "isows": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1074,
+              "sha256": "091d17ae5f625ffeb381e7109daaf6c492dd32502d612d8ecd24e2ddf6d16b74"
+            }
+          }
+        },
+        "ox": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1068,
+              "sha256": "84ecb61c470de66e88a79c7d0ee8ce068e743693a4c249017545b4c8d4f9984d"
+            }
+          }
+        },
+        "tsx": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1088,
+              "sha256": "8dded67841a9261a622c739fb61c81785e93765de852828ceeb9403d20a74581"
+            }
+          }
+        },
+        "typescript": {
+          "declared": "Apache-2.0",
+          "files": {
+            "LICENSE.txt": {
+              "bytes": 9197,
+              "sha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47"
+            }
+          }
+        },
+        "undici-types": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1090,
+              "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27"
+            }
+          }
+        },
+        "viem": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1074,
+              "sha256": "091d17ae5f625ffeb381e7109daaf6c492dd32502d612d8ecd24e2ddf6d16b74"
+            }
+          }
+        },
+        "ws": {
+          "declared": "MIT",
+          "files": {
+            "LICENSE": {
+              "bytes": 1183,
+              "sha256": "2b29dcfe0d6471f7e8c92c5fb38c9f93edee10330937055440192f1832b1ecef"
+            }
+          }
+        }
+      }
+    ],
+    "delta": []
+  },
+  "runtime": [
+    {
+      "key": ".",
+      "counts": [
+        1588,
+        1586
+      ],
+      "changes": [
+        {
+          "key": "ammoraRouteQuoteComparison",
+          "status": "ADDED",
+          "after": "function"
+        },
+        {
+          "key": "ammoraV4TerminalRecoveryAbi",
+          "status": "REMOVED",
+          "before": "object"
+        },
+        {
+          "key": "simulateAmmoraV4TerminalRecoveryAtBlock",
+          "status": "REMOVED",
+          "before": "function"
+        },
+        {
+          "key": "verifyGiwaSepoliaAutoRouteFeeVaultAtBlock",
+          "status": "REMOVED",
+          "before": "function"
+        }
+      ]
+    },
+    {
+      "key": "./integrate",
+      "counts": [
+        2,
+        2
+      ],
+      "changes": []
+    },
+    {
+      "key": "./partner",
+      "counts": [
+        166,
+        166
+      ],
+      "changes": []
+    },
+    {
+      "key": "./partner-adapters",
+      "counts": [
+        12,
+        12
+      ],
+      "changes": []
+    }
+  ],
+  "wire": {
+    "counts": [
+      3211,
+      3206
+    ],
+    "delta": [
+      {
+        "key": "ammoraLaunchPoolV4Abi",
+        "status": "CHANGED",
+        "before": {
+          "error:AlreadyInitialized()": {
+            "wire": "0x0dc149f0",
+            "occurrences": 1
+          },
+          "error:AmountTooLarge()": {
+            "wire": "0x06250401",
+            "occurrences": 1
+          },
+          "error:DeadlineExpired()": {
+            "wire": "0x1ab7da6b",
+            "occurrences": 1
+          },
+          "error:InvalidConfiguration()": {
+            "wire": "0xc52a9bd3",
+            "occurrences": 1
+          },
+          "error:MigrationNotReady()": {
+            "wire": "0x824b6731",
+            "occurrences": 1
+          },
+          "error:PartialFillRequired()": {
+            "wire": "0xdd9e8e83",
+            "occurrences": 1
+          },
+          "error:Reentrancy()": {
+            "wire": "0xab143c06",
+            "occurrences": 1
+          },
+          "error:SlippageExceeded()": {
+            "wire": "0x8199f5f3",
+            "occurrences": 1
+          },
+          "error:TokenBalanceDeltaMismatch(address,address,address,uint256,uint256,uint256)": {
+            "wire": "0xee5bf51d",
+            "occurrences": 1
+          },
+          "error:TokenBalanceQueryFailed(address,address)": {
+            "wire": "0xcf37c8ce",
+            "occurrences": 1
+          },
+          "error:TokenTransferCallFailed(address,address,address)": {
+            "wire": "0xfb6339a4",
+            "occurrences": 1
+          },
+          "error:TradingInactive()": {
+            "wire": "0x969dc63c",
+            "occurrences": 1
+          },
+          "error:Unauthorized()": {
+            "wire": "0x82b42900",
+            "occurrences": 1
+          },
+          "event:CreatorTransferred(address,address)": {
+            "wire": "0x7f11fe0c7098e1a76afcc68f35abaa07ef156fa7d6dd2d39664812fe37348d16",
+            "occurrences": 1
+          },
+          "event:LeftoverWithdrawn(address,uint256)": {
+            "wire": "0xfd804ff502cba7791b13c553870c7251904ec149d3c18f323ce440ddaf40b0ee",
+            "occurrences": 1
+          },
+          "event:MigratedV4(address,uint256,bytes32,uint256,uint256,uint256)": {
+            "wire": "0x6143c0040e49aee22f2f565640a2177cc59de4dd147ddd8b1ab6af23546a5f58",
+            "occurrences": 1
+          },
+          "event:MigrationReady(uint128,uint256,uint256)": {
+            "wire": "0xf6bbb848d379017c5e39622244a746de3b2af733e708d3a1c56d9cf7684b563c",
+            "occurrences": 1
+          },
+          "event:SurplusClaimedV2(uint256,bytes32,uint256,uint256,uint256,uint256)": {
+            "wire": "0x8a1ffd69e684496b48a12c09816121388a0fe08af836b402e88f4549bdb78dc8",
+            "occurrences": 1
+          },
+          "event:Swap(address,bool,bool,uint256,uint256,uint256,uint256,uint128,address)": {
+            "wire": "0x5d0b37a82cfe505a2d677b983184515b99431597e5d3a1f3e3512117094b44a3",
+            "occurrences": 1
+          },
+          "function:baseReserve()": {
+            "wire": "0xdfdf2a72",
+            "occurrences": 1
+          },
+          "function:baseToken()": {
+            "wire": "0xc55dae63",
+            "occurrences": 1
+          },
+          "function:canonicalPool()": {
+            "wire": "0x3cee0be3",
+            "occurrences": 1
+          },
+          "function:claimSurplus()": {
+            "wire": "0x27ff02e3",
+            "occurrences": 1
+          },
+          "function:configId()": {
+            "wire": "0xb564eb27",
+            "occurrences": 1
+          },
+          "function:creator()": {
+            "wire": "0x02d05d3f",
+            "occurrences": 1
+          },
+          "function:currentDynamicFeeBps()": {
+            "wire": "0x93aebf82",
+            "occurrences": 1
+          },
+          "function:currentFeeBps()": {
+            "wire": "0x975f8f46",
+            "occurrences": 1
+          },
+          "function:feePolicy()": {
+            "wire": "0x82589038",
+            "occurrences": 1
+          },
+          "function:feePolicyVersion()": {
+            "wire": "0xab738023",
+            "occurrences": 1
+          },
+          "function:getSegments()": {
+            "wire": "0x73b789f2",
+            "occurrences": 1
+          },
+          "function:launchContext()": {
+            "wire": "0x27bf19ad",
+            "occurrences": 1
+          },
+          "function:leftoverReceiver()": {
+            "wire": "0x6987187c",
+            "occurrences": 1
+          },
+          "function:leftoverWithdrawn()": {
+            "wire": "0x1c5f47ee",
+            "occurrences": 1
+          },
+          "function:migrate()": {
+            "wire": "0x8fd3ab80",
+            "occurrences": 1
+          },
+          "function:migrationBaseThreshold()": {
+            "wire": "0xf77cbb56",
+            "occurrences": 1
+          },
+          "function:migrationQuoteThreshold()": {
+            "wire": "0x99d57f8b",
+            "occurrences": 1
+          },
+          "function:postMigrationLiquidity()": {
+            "wire": "0xfea8ec66",
+            "occurrences": 1
+          },
+          "function:protocolRecipient()": {
+            "wire": "0x941f5d25",
+            "occurrences": 1
+          },
+          "function:quoteExactInput(uint256,bool)": {
+            "wire": "0xbf211f34",
+            "occurrences": 1
+          },
+          "function:quoteReserve()": {
+            "wire": "0x9da771f4",
+            "occurrences": 1
+          },
+          "function:quoteToken()": {
+            "wire": "0x217a4b70",
+            "occurrences": 1
+          },
+          "function:sqrtPrice()": {
+            "wire": "0xb83d2683",
+            "occurrences": 1
+          },
+          "function:status()": {
+            "wire": "0x200d2ed2",
+            "occurrences": 1
+          },
+          "function:surplusClaimed()": {
+            "wire": "0xe7f5d9b9",
+            "occurrences": 1
+          },
+          "function:swapExactInput(uint256,uint256,bool,bool,address,uint256)": {
+            "wire": "0xe955c786",
+            "occurrences": 1
+          },
+          "function:swapExactInputWithReferral(uint256,uint256,bool,bool,address,uint256,address)": {
+            "wire": "0x7c3cefb4",
+            "occurrences": 1
+          },
+          "function:transferCreator(address)": {
+            "wire": "0xfa3fa196",
+            "occurrences": 1
+          },
+          "function:withdrawLeftover()": {
+            "wire": "0xa525d237",
+            "occurrences": 1
+          }
+        },
+        "after": {
+          "error:AlreadyInitialized()": {
+            "wire": "0x0dc149f0",
+            "occurrences": 1
+          },
+          "error:AmountTooLarge()": {
+            "wire": "0x06250401",
+            "occurrences": 1
+          },
+          "error:DeadlineExpired()": {
+            "wire": "0x1ab7da6b",
+            "occurrences": 1
+          },
+          "error:InvalidConfiguration()": {
+            "wire": "0xc52a9bd3",
+            "occurrences": 1
+          },
+          "error:MigrationNotReady()": {
+            "wire": "0x824b6731",
+            "occurrences": 1
+          },
+          "error:PartialFillRequired()": {
+            "wire": "0xdd9e8e83",
+            "occurrences": 1
+          },
+          "error:Reentrancy()": {
+            "wire": "0xab143c06",
+            "occurrences": 1
+          },
+          "error:SlippageExceeded()": {
+            "wire": "0x8199f5f3",
+            "occurrences": 1
+          },
+          "error:TokenBalanceDeltaMismatch(address,address,address,uint256,uint256,uint256)": {
+            "wire": "0xee5bf51d",
+            "occurrences": 1
+          },
+          "error:TokenBalanceQueryFailed(address,address)": {
+            "wire": "0xcf37c8ce",
+            "occurrences": 1
+          },
+          "error:TokenTransferCallFailed(address,address,address)": {
+            "wire": "0xfb6339a4",
+            "occurrences": 1
+          },
+          "error:TradingInactive()": {
+            "wire": "0x969dc63c",
+            "occurrences": 1
+          },
+          "error:Unauthorized()": {
+            "wire": "0x82b42900",
+            "occurrences": 1
+          },
+          "event:CreatorTransferred(address,address)": {
+            "wire": "0x7f11fe0c7098e1a76afcc68f35abaa07ef156fa7d6dd2d39664812fe37348d16",
+            "occurrences": 1
+          },
+          "event:LeftoverWithdrawn(address,uint256)": {
+            "wire": "0xfd804ff502cba7791b13c553870c7251904ec149d3c18f323ce440ddaf40b0ee",
+            "occurrences": 1
+          },
+          "event:MigratedV4(address,uint256,bytes32,uint256,uint256,uint256)": {
+            "wire": "0x6143c0040e49aee22f2f565640a2177cc59de4dd147ddd8b1ab6af23546a5f58",
+            "occurrences": 1
+          },
+          "event:MigrationReady(uint128,uint256,uint256)": {
+            "wire": "0xf6bbb848d379017c5e39622244a746de3b2af733e708d3a1c56d9cf7684b563c",
+            "occurrences": 1
+          },
+          "event:SurplusClaimedV2(uint256,bytes32,uint256,uint256,uint256,uint256)": {
+            "wire": "0x8a1ffd69e684496b48a12c09816121388a0fe08af836b402e88f4549bdb78dc8",
+            "occurrences": 1
+          },
+          "event:Swap(address,bool,bool,uint256,uint256,uint256,uint256,uint128,address)": {
+            "wire": "0x5d0b37a82cfe505a2d677b983184515b99431597e5d3a1f3e3512117094b44a3",
+            "occurrences": 1
+          },
+          "function:baseReserve()": {
+            "wire": "0xdfdf2a72",
+            "occurrences": 1
+          },
+          "function:baseToken()": {
+            "wire": "0xc55dae63",
+            "occurrences": 1
+          },
+          "function:canonicalPool()": {
+            "wire": "0x3cee0be3",
+            "occurrences": 1
+          },
+          "function:claimSurplus()": {
+            "wire": "0x27ff02e3",
+            "occurrences": 1
+          },
+          "function:configId()": {
+            "wire": "0xb564eb27",
+            "occurrences": 1
+          },
+          "function:creator()": {
+            "wire": "0x02d05d3f",
+            "occurrences": 1
+          },
+          "function:currentDynamicFeeBps()": {
+            "wire": "0x93aebf82",
+            "occurrences": 1
+          },
+          "function:currentFeeBps()": {
+            "wire": "0x975f8f46",
+            "occurrences": 1
+          },
+          "function:feePolicy()": {
+            "wire": "0x82589038",
+            "occurrences": 1
+          },
+          "function:feePolicyVersion()": {
+            "wire": "0xab738023",
+            "occurrences": 1
+          },
+          "function:launchContext()": {
+            "wire": "0x27bf19ad",
+            "occurrences": 1
+          },
+          "function:leftoverReceiver()": {
+            "wire": "0x6987187c",
+            "occurrences": 1
+          },
+          "function:leftoverWithdrawn()": {
+            "wire": "0x1c5f47ee",
+            "occurrences": 1
+          },
+          "function:migrate()": {
+            "wire": "0x8fd3ab80",
+            "occurrences": 1
+          },
+          "function:migrationBaseThreshold()": {
+            "wire": "0xf77cbb56",
+            "occurrences": 1
+          },
+          "function:migrationQuoteThreshold()": {
+            "wire": "0x99d57f8b",
+            "occurrences": 1
+          },
+          "function:postMigrationLiquidity()": {
+            "wire": "0xfea8ec66",
+            "occurrences": 1
+          },
+          "function:protocolRecipient()": {
+            "wire": "0x941f5d25",
+            "occurrences": 1
+          },
+          "function:quoteExactInput(uint256,bool)": {
+            "wire": "0xbf211f34",
+            "occurrences": 1
+          },
+          "function:quoteReserve()": {
+            "wire": "0x9da771f4",
+            "occurrences": 1
+          },
+          "function:quoteToken()": {
+            "wire": "0x217a4b70",
+            "occurrences": 1
+          },
+          "function:sqrtPrice()": {
+            "wire": "0xb83d2683",
+            "occurrences": 1
+          },
+          "function:status()": {
+            "wire": "0x200d2ed2",
+            "occurrences": 1
+          },
+          "function:surplusClaimed()": {
+            "wire": "0xe7f5d9b9",
+            "occurrences": 1
+          },
+          "function:swapExactInput(uint256,uint256,bool,bool,address,uint256)": {
+            "wire": "0xe955c786",
+            "occurrences": 1
+          },
+          "function:swapExactInputWithReferral(uint256,uint256,bool,bool,address,uint256,address)": {
+            "wire": "0x7c3cefb4",
+            "occurrences": 1
+          },
+          "function:transferCreator(address)": {
+            "wire": "0xfa3fa196",
+            "occurrences": 1
+          },
+          "function:withdrawLeftover()": {
+            "wire": "0xa525d237",
+            "occurrences": 1
+          }
+        }
+      },
+      {
+        "key": "ammoraLaunchPoolV4LifecycleAbi",
+        "status": "CHANGED",
+        "before": {
+          "error:AlreadyInitialized()": {
+            "wire": "0x0dc149f0",
+            "occurrences": 1
+          },
+          "error:AmountTooLarge()": {
+            "wire": "0x06250401",
+            "occurrences": 1
+          },
+          "error:DeadlineExpired()": {
+            "wire": "0x1ab7da6b",
+            "occurrences": 1
+          },
+          "error:InvalidConfiguration()": {
+            "wire": "0xc52a9bd3",
+            "occurrences": 1
+          },
+          "error:MigrationNotReady()": {
+            "wire": "0x824b6731",
+            "occurrences": 1
+          },
+          "error:PartialFillRequired()": {
+            "wire": "0xdd9e8e83",
+            "occurrences": 1
+          },
+          "error:Reentrancy()": {
+            "wire": "0xab143c06",
+            "occurrences": 1
+          },
+          "error:SlippageExceeded()": {
+            "wire": "0x8199f5f3",
+            "occurrences": 1
+          },
+          "error:TokenBalanceDeltaMismatch(address,address,address,uint256,uint256,uint256)": {
+            "wire": "0xee5bf51d",
+            "occurrences": 1
+          },
+          "error:TokenBalanceQueryFailed(address,address)": {
+            "wire": "0xcf37c8ce",
+            "occurrences": 1
+          },
+          "error:TokenTransferCallFailed(address,address,address)": {
+            "wire": "0xfb6339a4",
+            "occurrences": 1
+          },
+          "error:TradingInactive()": {
+            "wire": "0x969dc63c",
+            "occurrences": 1
+          },
+          "error:Unauthorized()": {
+            "wire": "0x82b42900",
+            "occurrences": 1
+          },
+          "event:CreatorTransferred(address,address)": {
+            "wire": "0x7f11fe0c7098e1a76afcc68f35abaa07ef156fa7d6dd2d39664812fe37348d16",
+            "occurrences": 1
+          },
+          "event:FeeSplitV2(address,uint256,bytes32,address,uint256,uint256,uint256,uint256,uint256,uint256,address,address,address,address)": {
+            "wire": "0xab5a6e88b961676757f4f61455cfa3fbefba661efa7388f7ecd80c9f6626d210",
+            "occurrences": 1
+          },
+          "event:LeftoverWithdrawn(address,uint256)": {
+            "wire": "0xfd804ff502cba7791b13c553870c7251904ec149d3c18f323ce440ddaf40b0ee",
+            "occurrences": 1
+          },
+          "event:MigratedV4(address,uint256,bytes32,uint256,uint256,uint256)": {
+            "wire": "0x6143c0040e49aee22f2f565640a2177cc59de4dd147ddd8b1ab6af23546a5f58",
+            "occurrences": 1
+          },
+          "event:MigrationFeesV2(uint256,bytes32,uint256,uint256,uint256)": {
+            "wire": "0xf7c57e506483f1cc96d2750dddca6f69cbd94f64120bbc9d50349e80ad399886",
+            "occurrences": 1
+          },
+          "event:MigrationReady(uint128,uint256,uint256)": {
+            "wire": "0xf6bbb848d379017c5e39622244a746de3b2af733e708d3a1c56d9cf7684b563c",
+            "occurrences": 1
+          },
+          "event:SurplusClaimedV2(uint256,bytes32,uint256,uint256,uint256,uint256)": {
+            "wire": "0x8a1ffd69e684496b48a12c09816121388a0fe08af836b402e88f4549bdb78dc8",
+            "occurrences": 1
+          },
+          "event:Swap(address,bool,bool,uint256,uint256,uint256,uint256,uint128,address)": {
+            "wire": "0x5d0b37a82cfe505a2d677b983184515b99431597e5d3a1f3e3512117094b44a3",
+            "occurrences": 1
+          },
+          "function:baseReserve()": {
+            "wire": "0xdfdf2a72",
+            "occurrences": 1
+          },
+          "function:baseToken()": {
+            "wire": "0xc55dae63",
+            "occurrences": 1
+          },
+          "function:canonicalPool()": {
+            "wire": "0x3cee0be3",
+            "occurrences": 1
+          },
+          "function:claimSurplus()": {
+            "wire": "0x27ff02e3",
+            "occurrences": 1
+          },
+          "function:configId()": {
+            "wire": "0xb564eb27",
+            "occurrences": 1
+          },
+          "function:creator()": {
+            "wire": "0x02d05d3f",
+            "occurrences": 1
+          },
+          "function:currentDynamicFeeBps()": {
+            "wire": "0x93aebf82",
+            "occurrences": 1
+          },
+          "function:currentFeeBps()": {
+            "wire": "0x975f8f46",
+            "occurrences": 1
+          },
+          "function:feePolicy()": {
+            "wire": "0x82589038",
+            "occurrences": 1
+          },
+          "function:feePolicyVersion()": {
+            "wire": "0xab738023",
+            "occurrences": 1
+          },
+          "function:getSegments()": {
+            "wire": "0x73b789f2",
+            "occurrences": 1
+          },
+          "function:launchContext()": {
+            "wire": "0x27bf19ad",
+            "occurrences": 1
+          },
+          "function:leftoverReceiver()": {
+            "wire": "0x6987187c",
+            "occurrences": 1
+          },
+          "function:leftoverWithdrawn()": {
+            "wire": "0x1c5f47ee",
+            "occurrences": 1
+          },
+          "function:migrate()": {
+            "wire": "0x8fd3ab80",
+            "occurrences": 1
+          },
+          "function:migrationBaseThreshold()": {
+            "wire": "0xf77cbb56",
+            "occurrences": 1
+          },
+          "function:migrationQuoteThreshold()": {
+            "wire": "0x99d57f8b",
+            "occurrences": 1
+          },
+          "function:postMigrationLiquidity()": {
+            "wire": "0xfea8ec66",
+            "occurrences": 1
+          },
+          "function:protocolRecipient()": {
+            "wire": "0x941f5d25",
+            "occurrences": 1
+          },
+          "function:quoteExactInput(uint256,bool)": {
+            "wire": "0xbf211f34",
+            "occurrences": 1
+          },
+          "function:quoteReserve()": {
+            "wire": "0x9da771f4",
+            "occurrences": 1
+          },
+          "function:quoteToken()": {
+            "wire": "0x217a4b70",
+            "occurrences": 1
+          },
+          "function:sqrtPrice()": {
+            "wire": "0xb83d2683",
+            "occurrences": 1
+          },
+          "function:status()": {
+            "wire": "0x200d2ed2",
+            "occurrences": 1
+          },
+          "function:surplusClaimed()": {
+            "wire": "0xe7f5d9b9",
+            "occurrences": 1
+          },
+          "function:swapExactInput(uint256,uint256,bool,bool,address,uint256)": {
+            "wire": "0xe955c786",
+            "occurrences": 1
+          },
+          "function:swapExactInputWithReferral(uint256,uint256,bool,bool,address,uint256,address)": {
+            "wire": "0x7c3cefb4",
+            "occurrences": 1
+          },
+          "function:transferCreator(address)": {
+            "wire": "0xfa3fa196",
+            "occurrences": 1
+          },
+          "function:withdrawLeftover()": {
+            "wire": "0xa525d237",
+            "occurrences": 1
+          }
+        },
+        "after": {
+          "error:AlreadyInitialized()": {
+            "wire": "0x0dc149f0",
+            "occurrences": 1
+          },
+          "error:AmountTooLarge()": {
+            "wire": "0x06250401",
+            "occurrences": 1
+          },
+          "error:DeadlineExpired()": {
+            "wire": "0x1ab7da6b",
+            "occurrences": 1
+          },
+          "error:InvalidConfiguration()": {
+            "wire": "0xc52a9bd3",
+            "occurrences": 1
+          },
+          "error:MigrationNotReady()": {
+            "wire": "0x824b6731",
+            "occurrences": 1
+          },
+          "error:PartialFillRequired()": {
+            "wire": "0xdd9e8e83",
+            "occurrences": 1
+          },
+          "error:Reentrancy()": {
+            "wire": "0xab143c06",
+            "occurrences": 1
+          },
+          "error:SlippageExceeded()": {
+            "wire": "0x8199f5f3",
+            "occurrences": 1
+          },
+          "error:TokenBalanceDeltaMismatch(address,address,address,uint256,uint256,uint256)": {
+            "wire": "0xee5bf51d",
+            "occurrences": 1
+          },
+          "error:TokenBalanceQueryFailed(address,address)": {
+            "wire": "0xcf37c8ce",
+            "occurrences": 1
+          },
+          "error:TokenTransferCallFailed(address,address,address)": {
+            "wire": "0xfb6339a4",
+            "occurrences": 1
+          },
+          "error:TradingInactive()": {
+            "wire": "0x969dc63c",
+            "occurrences": 1
+          },
+          "error:Unauthorized()": {
+            "wire": "0x82b42900",
+            "occurrences": 1
+          },
+          "event:CreatorTransferred(address,address)": {
+            "wire": "0x7f11fe0c7098e1a76afcc68f35abaa07ef156fa7d6dd2d39664812fe37348d16",
+            "occurrences": 1
+          },
+          "event:FeeSplitV2(address,uint256,bytes32,address,uint256,uint256,uint256,uint256,uint256,uint256,address,address,address,address)": {
+            "wire": "0xab5a6e88b961676757f4f61455cfa3fbefba661efa7388f7ecd80c9f6626d210",
+            "occurrences": 1
+          },
+          "event:LeftoverWithdrawn(address,uint256)": {
+            "wire": "0xfd804ff502cba7791b13c553870c7251904ec149d3c18f323ce440ddaf40b0ee",
+            "occurrences": 1
+          },
+          "event:MigratedV4(address,uint256,bytes32,uint256,uint256,uint256)": {
+            "wire": "0x6143c0040e49aee22f2f565640a2177cc59de4dd147ddd8b1ab6af23546a5f58",
+            "occurrences": 1
+          },
+          "event:MigrationFeesV2(uint256,bytes32,uint256,uint256,uint256)": {
+            "wire": "0xf7c57e506483f1cc96d2750dddca6f69cbd94f64120bbc9d50349e80ad399886",
+            "occurrences": 1
+          },
+          "event:MigrationReady(uint128,uint256,uint256)": {
+            "wire": "0xf6bbb848d379017c5e39622244a746de3b2af733e708d3a1c56d9cf7684b563c",
+            "occurrences": 1
+          },
+          "event:SurplusClaimedV2(uint256,bytes32,uint256,uint256,uint256,uint256)": {
+            "wire": "0x8a1ffd69e684496b48a12c09816121388a0fe08af836b402e88f4549bdb78dc8",
+            "occurrences": 1
+          },
+          "event:Swap(address,bool,bool,uint256,uint256,uint256,uint256,uint128,address)": {
+            "wire": "0x5d0b37a82cfe505a2d677b983184515b99431597e5d3a1f3e3512117094b44a3",
+            "occurrences": 1
+          },
+          "function:baseReserve()": {
+            "wire": "0xdfdf2a72",
+            "occurrences": 1
+          },
+          "function:baseToken()": {
+            "wire": "0xc55dae63",
+            "occurrences": 1
+          },
+          "function:canonicalPool()": {
+            "wire": "0x3cee0be3",
+            "occurrences": 1
+          },
+          "function:claimSurplus()": {
+            "wire": "0x27ff02e3",
+            "occurrences": 1
+          },
+          "function:configId()": {
+            "wire": "0xb564eb27",
+            "occurrences": 1
+          },
+          "function:creator()": {
+            "wire": "0x02d05d3f",
+            "occurrences": 1
+          },
+          "function:currentDynamicFeeBps()": {
+            "wire": "0x93aebf82",
+            "occurrences": 1
+          },
+          "function:currentFeeBps()": {
+            "wire": "0x975f8f46",
+            "occurrences": 1
+          },
+          "function:feePolicy()": {
+            "wire": "0x82589038",
+            "occurrences": 1
+          },
+          "function:feePolicyVersion()": {
+            "wire": "0xab738023",
+            "occurrences": 1
+          },
+          "function:launchContext()": {
+            "wire": "0x27bf19ad",
+            "occurrences": 1
+          },
+          "function:leftoverReceiver()": {
+            "wire": "0x6987187c",
+            "occurrences": 1
+          },
+          "function:leftoverWithdrawn()": {
+            "wire": "0x1c5f47ee",
+            "occurrences": 1
+          },
+          "function:migrate()": {
+            "wire": "0x8fd3ab80",
+            "occurrences": 1
+          },
+          "function:migrationBaseThreshold()": {
+            "wire": "0xf77cbb56",
+            "occurrences": 1
+          },
+          "function:migrationQuoteThreshold()": {
+            "wire": "0x99d57f8b",
+            "occurrences": 1
+          },
+          "function:postMigrationLiquidity()": {
+            "wire": "0xfea8ec66",
+            "occurrences": 1
+          },
+          "function:protocolRecipient()": {
+            "wire": "0x941f5d25",
+            "occurrences": 1
+          },
+          "function:quoteExactInput(uint256,bool)": {
+            "wire": "0xbf211f34",
+            "occurrences": 1
+          },
+          "function:quoteReserve()": {
+            "wire": "0x9da771f4",
+            "occurrences": 1
+          },
+          "function:quoteToken()": {
+            "wire": "0x217a4b70",
+            "occurrences": 1
+          },
+          "function:sqrtPrice()": {
+            "wire": "0xb83d2683",
+            "occurrences": 1
+          },
+          "function:status()": {
+            "wire": "0x200d2ed2",
+            "occurrences": 1
+          },
+          "function:surplusClaimed()": {
+            "wire": "0xe7f5d9b9",
+            "occurrences": 1
+          },
+          "function:swapExactInput(uint256,uint256,bool,bool,address,uint256)": {
+            "wire": "0xe955c786",
+            "occurrences": 1
+          },
+          "function:swapExactInputWithReferral(uint256,uint256,bool,bool,address,uint256,address)": {
+            "wire": "0x7c3cefb4",
+            "occurrences": 1
+          },
+          "function:transferCreator(address)": {
+            "wire": "0xfa3fa196",
+            "occurrences": 1
+          },
+          "function:withdrawLeftover()": {
+            "wire": "0xa525d237",
+            "occurrences": 1
+          }
+        }
+      },
+      {
+        "key": "ammoraV4TerminalRecoveryAbi",
+        "status": "REMOVED",
+        "before": {
+          "event:TerminalDustRecovered(address,address,address,uint256,uint256,uint256,uint256)": {
+            "wire": "0xbcf22324700202bb1ffbbe24ce5f69e5983748bc2eae7983a4c4bef4f051d7e1",
+            "occurrences": 1
+          },
+          "function:factory()": {
+            "wire": "0xc45a0155",
+            "occurrences": 1
+          },
+          "function:recoverAndMigrate((address,uint128,uint256,uint256,uint256,uint256,uint256,uint256))": {
+            "wire": "0x887aa5ad",
+            "occurrences": 1
+          }
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "groups": {
+      "inspectExactInputAtBlock": [
+        {
+          "code": 18046,
+          "category": "Error",
+          "file": "src/launch/curve-quote.ts",
+          "line": 22,
+          "column": 10,
+          "message": "'sdk.inspectExactInputAtBlock' is of type 'unknown'."
+        },
+        {
+          "code": 2339,
+          "category": "Error",
+          "file": "src/launch/curve-plan.ts",
+          "line": 29,
+          "column": 61,
+          "message": "Property 'inspectExactInputAtBlock' does not exist on type 'AmmoraV4LaunchCurveClient'."
+        },
+        {
+          "code": 2339,
+          "category": "Error",
+          "file": "src/quickstart/safe-swap.ts",
+          "line": 58,
+          "column": 61,
+          "message": "Property 'inspectExactInputAtBlock' does not exist on type 'AmmoraV4LaunchCurveClient'."
+        },
+        {
+          "code": 2344,
+          "category": "Error",
+          "file": "src/launch/curve-quote.ts",
+          "line": 9,
+          "column": 40,
+          "message": "Type '\"inspectExactInputAtBlock\" | \"core\" | \"getStateAtBlock\"' does not satisfy the constraint 'keyof AmmoraV4LaunchCurveClient'.\n  Type '\"inspectExactInputAtBlock\"' is not assignable to type 'keyof AmmoraV4LaunchCurveClient'."
+        },
+        {
+          "code": 2345,
+          "category": "Error",
+          "file": "src/launch/quote-curve.ts",
+          "line": 48,
+          "column": 39,
+          "message": "Argument of type 'AmmoraV4LaunchCurveClient' is not assignable to parameter of type 'Pick<AmmoraV4LaunchCurveClient, \"inspectExactInputAtBlock\" | \"core\" | \"getStateAtBlock\">'.\n  Property 'inspectExactInputAtBlock' is missing in type 'AmmoraV4LaunchCurveClient' but required in type 'Pick<AmmoraV4LaunchCurveClient, \"inspectExactInputAtBlock\" | \"core\" | \"getStateAtBlock\">'."
+        },
+        {
+          "code": 2345,
+          "category": "Error",
+          "file": "tests/launchpad.test.ts",
+          "line": 56,
+          "column": 25,
+          "message": "Argument of type 'AmmoraV4LaunchCurveClient' is not assignable to parameter of type 'Pick<AmmoraV4LaunchCurveClient, \"inspectExactInputAtBlock\" | \"core\" | \"getStateAtBlock\">'.\n  Property 'inspectExactInputAtBlock' is missing in type 'AmmoraV4LaunchCurveClient' but required in type 'Pick<AmmoraV4LaunchCurveClient, \"inspectExactInputAtBlock\" | \"core\" | \"getStateAtBlock\">'."
+        }
+      ],
+      "simulateAmmoraV4TerminalRecoveryAtBlock": [
+        {
+          "code": 2305,
+          "category": "Error",
+          "file": "src/launch/terminal-recovery.ts",
+          "line": 2,
+          "column": 35,
+          "message": "Module '\"@ammora-protocol/sdk\"' has no exported member 'simulateAmmoraV4TerminalRecoveryAtBlock'."
+        }
+      ],
+      "verifyGiwaSepoliaAutoRouteFeeVaultAtBlock": [
+        {
+          "code": 2305,
+          "category": "Error",
+          "file": "src/launch/verified-fee-vault.ts",
+          "line": 3,
+          "column": 39,
+          "message": "Module '\"@ammora-protocol/sdk\"' has no exported member 'verifyGiwaSepoliaAutoRouteFeeVaultAtBlock'."
+        }
+      ]
+    },
+    "unmatched": [],
+    "total": 8
+  },
+  "references": [
+    {
+      "file": "src/launch/curve-plan.ts",
+      "symbol": "inspectExactInputAtBlock",
+      "line": 29,
+      "column": 61,
+      "kind": "identifier"
+    },
+    {
+      "file": "src/launch/curve-quote.ts",
+      "symbol": "inspectExactInputAtBlock",
+      "line": 9,
+      "column": 60,
+      "kind": "string"
+    },
+    {
+      "file": "src/launch/curve-quote.ts",
+      "symbol": "inspectExactInputAtBlock",
+      "line": 22,
+      "column": 14,
+      "kind": "identifier"
+    },
+    {
+      "file": "src/launch/terminal-recovery.ts",
+      "symbol": "simulateAmmoraV4TerminalRecoveryAtBlock",
+      "line": 2,
+      "column": 35,
+      "kind": "identifier"
+    },
+    {
+      "file": "src/launch/terminal-recovery.ts",
+      "symbol": "simulateAmmoraV4TerminalRecoveryAtBlock",
+      "line": 27,
+      "column": 69,
+      "kind": "identifier"
+    },
+    {
+      "file": "src/launch/verified-fee-vault.ts",
+      "symbol": "verifyGiwaSepoliaAutoRouteFeeVaultAtBlock",
+      "line": 3,
+      "column": 39,
+      "kind": "identifier"
+    },
+    {
+      "file": "src/launch/verified-fee-vault.ts",
+      "symbol": "verifyGiwaSepoliaAutoRouteFeeVaultAtBlock",
+      "line": 24,
+      "column": 28,
+      "kind": "identifier"
+    },
+    {
+      "file": "src/quickstart/safe-swap.ts",
+      "symbol": "inspectExactInputAtBlock",
+      "line": 58,
+      "column": 61,
+      "kind": "identifier"
+    },
+    {
+      "file": "tests/launchpad.test.ts",
+      "symbol": "inspectExactInputAtBlock",
+      "line": 85,
+      "column": 9,
+      "kind": "identifier"
+    },
+    {
+      "file": "tests/launchpad.test.ts",
+      "symbol": "inspectExactInputAtBlock",
+      "line": 87,
+      "column": 49,
+      "kind": "identifier"
+    },
+    {
+      "file": "tests/launchpad.test.ts",
+      "symbol": "inspectExactInputAtBlock",
+      "line": 91,
+      "column": 47,
+      "kind": "identifier"
+    },
+    {
+      "file": "tests/launchpad.test.ts",
+      "symbol": "inspectExactInputAtBlock",
+      "line": 93,
+      "column": 47,
+      "kind": "identifier"
+    }
+  ],
+  "declarations": {
+    "counts": [
+      {
+        ".": 2573,
+        "./integrate": 5,
+        "./partner": 372,
+        "./partner-adapters": 21
+      },
+      {
+        ".": 2571,
+        "./integrate": 5,
+        "./partner": 372,
+        "./partner-adapters": 21
+      }
+    ],
+    "delta": [
+      {
+        "key": ".",
+        "counts": [
+          2573,
+          2571
+        ],
+        "changes": [
+          {
+            "key": "ammoraRouteQuoteComparison",
+            "status": "ADDED",
+            "after": "value"
+          },
+          {
+            "key": "ammoraV4TerminalRecoveryAbi",
+            "status": "REMOVED",
+            "before": "value"
+          },
+          {
+            "key": "simulateAmmoraV4TerminalRecoveryAtBlock",
+            "status": "REMOVED",
+            "before": "value"
+          },
+          {
+            "key": "verifyGiwaSepoliaAutoRouteFeeVaultAtBlock",
+            "status": "REMOVED",
+            "before": "value"
+          }
+        ]
+      },
+      {
+        "key": "./integrate",
+        "counts": [
+          5,
+          5
+        ],
+        "changes": []
+      },
+      {
+        "key": "./partner",
+        "counts": [
+          372,
+          372
+        ],
+        "changes": []
+      },
+      {
+        "key": "./partner-adapters",
+        "counts": [
+          21,
+          21
+        ],
+        "changes": []
+      }
+    ]
+  },
+  "codec": {
+    "profiles": [
+      [
+        {
+          "abi": "almmBinPoolAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "almmFactoryAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "almmMarketSyncControllerAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraAFSVaultAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraAggregationExecutionRegistryAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraAggregationExecutionRegistryV2Abi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraAlcCurveGraduationAbi",
+          "signature": "function:getSegments()",
+          "data": "0x73b789f2",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraAStakeAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraAStakeV2Abi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraAYVaultAbi",
+          "signature": "function:balanceOf(address)",
+          "data": "0x70a082310000000000000000000000000000000000000000000000000000000000000001",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraAYVaultAbi",
+          "signature": "function:totalSupply()",
+          "data": "0x18160ddd",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraExitExecutorAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraLaunchConfigRegistryV4Abi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraLaunchPoolV4Abi",
+          "signature": "function:getSegments()",
+          "data": "0x73b789f2",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraLaunchPoolV4LifecycleAbi",
+          "signature": "function:getSegments()",
+          "data": "0x73b789f2",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraOrderExecutorAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraOrderExecutorV2Abi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraProtocolFeeConverterAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraV3GraduationAdapterAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "arlV5FactoryAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "arlV5PoolAbi",
+          "signature": "function:balanceOf(address)",
+          "data": "0x70a082310000000000000000000000000000000000000000000000000000000000000001",
+          "roundtrip": true
+        },
+        {
+          "abi": "feeVaultAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "giwagmiAccountAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "partnerArlFactoryV5Abi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "partnerArlPoolAbi",
+          "signature": "function:balanceOf(address)",
+          "data": "0x70a082310000000000000000000000000000000000000000000000000000000000000001",
+          "roundtrip": true
+        },
+        {
+          "abi": "partnerGraduatedFeeControllerV5Abi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "partnerGraduationRegistryAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "segmentedALCConfigRegistryV3Abi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "segmentedBondingCurveAbi",
+          "signature": "function:getSegments()",
+          "data": "0x73b789f2",
+          "roundtrip": true
+        },
+        {
+          "abi": "segmentedBondingCurveV3Abi",
+          "signature": "function:getSegments()",
+          "data": "0x73b789f2",
+          "roundtrip": true
+        },
+        {
+          "abi": "tokenPolicyRegistryAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        }
+      ],
+      [
+        {
+          "abi": "almmBinPoolAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "almmFactoryAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "almmMarketSyncControllerAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraAFSVaultAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraAggregationExecutionRegistryAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraAggregationExecutionRegistryV2Abi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraAlcCurveGraduationAbi",
+          "signature": "function:getSegments()",
+          "data": "0x73b789f2",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraAStakeAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraAStakeV2Abi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraAYVaultAbi",
+          "signature": "function:balanceOf(address)",
+          "data": "0x70a082310000000000000000000000000000000000000000000000000000000000000001",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraAYVaultAbi",
+          "signature": "function:totalSupply()",
+          "data": "0x18160ddd",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraExitExecutorAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraLaunchConfigRegistryV4Abi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraOrderExecutorAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraOrderExecutorV2Abi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraProtocolFeeConverterAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "ammoraV3GraduationAdapterAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "arlV5FactoryAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "arlV5PoolAbi",
+          "signature": "function:balanceOf(address)",
+          "data": "0x70a082310000000000000000000000000000000000000000000000000000000000000001",
+          "roundtrip": true
+        },
+        {
+          "abi": "feeVaultAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "giwagmiAccountAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "partnerArlFactoryV5Abi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "partnerArlPoolAbi",
+          "signature": "function:balanceOf(address)",
+          "data": "0x70a082310000000000000000000000000000000000000000000000000000000000000001",
+          "roundtrip": true
+        },
+        {
+          "abi": "partnerGraduatedFeeControllerV5Abi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "partnerGraduationRegistryAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "segmentedALCConfigRegistryV3Abi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        },
+        {
+          "abi": "segmentedBondingCurveAbi",
+          "signature": "function:getSegments()",
+          "data": "0x73b789f2",
+          "roundtrip": true
+        },
+        {
+          "abi": "segmentedBondingCurveV3Abi",
+          "signature": "function:getSegments()",
+          "data": "0x73b789f2",
+          "roundtrip": true
+        },
+        {
+          "abi": "tokenPolicyRegistryAbi",
+          "signature": "function:owner()",
+          "data": "0x8da5cb5b",
+          "roundtrip": true
+        }
+      ]
+    ],
+    "delta": [
+      {
+        "key": "ammoraLaunchPoolV4Abi|function:getSegments()",
+        "status": "REMOVED",
+        "before": {
+          "abi": "ammoraLaunchPoolV4Abi",
+          "signature": "function:getSegments()",
+          "data": "0x73b789f2",
+          "roundtrip": true
+        }
+      },
+      {
+        "key": "ammoraLaunchPoolV4LifecycleAbi|function:getSegments()",
+        "status": "REMOVED",
+        "before": {
+          "abi": "ammoraLaunchPoolV4LifecycleAbi",
+          "signature": "function:getSegments()",
+          "data": "0x73b789f2",
+          "roundtrip": true
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "group": "dependency",
+      "status": "MATCH_CHECKED",
+      "count": 0
+    },
+    {
+      "group": "license-metadata",
+      "status": "MATCH_CHECKED",
+      "count": 0
+    },
+    {
+      "group": "runtime-export",
+      "status": "BLOCK",
+      "count": 4
+    },
+    {
+      "group": "abi-wire",
+      "status": "REVIEW",
+      "count": 3
+    },
+    {
+      "group": "compile",
+      "status": "BLOCK",
+      "count": 8
+    },
+    {
+      "group": "source-reference",
+      "status": "OBSERVED_ONLY",
+      "count": 12
+    },
+    {
+      "group": "declarations",
+      "status": "REVIEW",
+      "count": 4
+    },
+    {
+      "group": "codec",
+      "status": "REVIEW",
+      "count": 2
+    },
+    {
+      "group": "onchain-bytecode",
+      "status": "NOT_CHECKED",
+      "count": 0
+    },
+    {
+      "group": "signing-or-funds",
+      "status": "NOT_CHECKED",
+      "count": 0
+    }
+  ]
+}

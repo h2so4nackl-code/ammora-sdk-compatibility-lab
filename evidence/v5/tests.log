@@ -1,0 +1,20 @@
+✔ reproduced reference intentionally exits blocked (1.366368ms)
+✔ missing or changed reference cannot qualify release (0.126567ms)
+✔ missing or changed matrix cannot qualify release (0.112016ms)
+✔ missing or changed patch cannot qualify release (0.065016ms)
+✔ missing or changed semantic cannot qualify release (0.058326ms)
+✔ missing or changed testsReady cannot qualify release (0.060068ms)
+✔ CSV doubles quotes and neutralizes spreadsheet-formula prefixes (0.18979ms)
+✔ HTML escapes every metacharacter (0.124614ms)
+✔ rendered dashboard contains explicit BLOCK_UPGRADE and scoped disclaimer (0.584443ms)
+✔ malicious report string cannot create executable markup (0.329366ms)
+✔ CSV covers one header and every actual capability member (0.263599ms)
+✔ dashboard output deterministic for same observed facts (0.290659ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 118.760454

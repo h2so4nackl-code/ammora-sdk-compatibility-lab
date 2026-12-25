@@ -1,0 +1,26 @@
+✔ recipient placeholder mask 0 preserves decoded plan and frozen source (16.507951ms)
+✔ recipient placeholder mask 1 preserves decoded plan and frozen source (2.214311ms)
+✔ recipient placeholder mask 2 preserves decoded plan and frozen source (1.63185ms)
+✔ recipient placeholder mask 3 preserves decoded plan and frozen source (1.940616ms)
+✔ recipient placeholder mask 4 preserves decoded plan and frozen source (2.313797ms)
+✔ recipient placeholder mask 5 preserves decoded plan and frozen source (1.711487ms)
+✔ recipient placeholder mask 6 preserves decoded plan and frozen source (1.436732ms)
+✔ recipient placeholder mask 7 preserves decoded plan and frozen source (1.474497ms)
+✔ legacy accepted economics 700000000000000000/6500000000000000000 agree cell-for-cell (1.602677ms)
+✔ legacy accepted economics 750000000000000000/6500000000000000000 agree cell-for-cell (1.316645ms)
+✔ legacy accepted economics 750000000000000000/6000000000000000000 agree cell-for-cell (1.253701ms)
+✔ legacy accepted economics 800000000000000000/7000000000000000000 agree cell-for-cell (1.217899ms)
+✔ zero selected receiver cannot pass final SDK policy validation (0.887702ms)
+✔ nonpositive amount or invalid selected identity cannot become a reviewed plan (0.657622ms)
+✔ raw upstream result retains nested reference; isolated local review does not mutate input (1.720802ms)
+✔ unchanged reviewed inputs yield the same origin digest; output hash remains upstream compatible (2.103277ms)
+✔ equivalent calldata from different template origin is independently bound by local evidence (1.615676ms)
+✔ changing explicit recipient changes both plan hash and origin digest (1.687972ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 777.670468

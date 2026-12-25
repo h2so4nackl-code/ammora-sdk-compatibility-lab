@@ -1,0 +1,52 @@
+name: Ammora SDK comparison (read-only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Materialize two identical public consumer revisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --no-checkout https://github.com/AmmoraLabs/ammora-examples.git baseline
+          git -C baseline checkout --detach f3867bb41b34515b4b816641e19a657303497345
+          git clone --no-checkout baseline candidate
+          git -C candidate checkout --detach f3867bb41b34515b4b816641e19a657303497345
+          cp profiles/package-sdk043.json baseline/package.json
+          cp profiles/package-lock-sdk043.json baseline/package-lock.json
+          cp profiles/package-sdk044.json candidate/package.json
+          cp profiles/package-lock-sdk044.json candidate/package-lock.json
+          npm ci --ignore-scripts --prefix baseline
+          npm ci --ignore-scripts --prefix candidate
+          mkdir baseline/lab
+          cp lab/{release-gate,upgrade-gate,run-upgrade-gate,compare-replay}.mjs baseline/lab/
+          cp lab/{release-gate,upgrade-gate,compare-replay}.test.mjs baseline/lab/
+          node --test baseline/lab/*.test.mjs
+      - name: Same-version control (must pass)
+        shell: bash
+        run: node baseline/lab/run-upgrade-gate.mjs baseline baseline control-report
+      - name: Upgrade gate (fails closed for 0.4.4 regression)
+        shell: bash
+        run: node baseline/lab/run-upgrade-gate.mjs baseline candidate upgrade-report
+      - name: Retain reports, including blocked upgrades
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: ammora-sdk-comparison-${{ matrix.os }}
+          path: |
+            control-report/
+            upgrade-report/
+          if-no-files-found: warn

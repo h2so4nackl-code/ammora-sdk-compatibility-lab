@@ -1,0 +1,45 @@
+✔ partner Config and first-buy inputs reach the public SDK atomic factory calldata (11.702196ms)
+✔ Config owner cannot be silently replaced by a different caller/Creator (1.514255ms)
+✔ review approval binds recipients, metadata, amounts, target and expiry (13.23507ms)
+✖ issue #10: atomic preview accepts a reviewed receiver replacing a zero template placeholder (1.707651ms)
+✔ team recipients reach SDK calldata while all other economics and the template remain unchanged (9.944702ms)
+✔ recipient files reject ambiguous overrides, missing fields, invalid/zero addresses and noncanonical IDs (0.522422ms)
+✔ a stale template, disabled template or wrong deployment is refused before authoring (1.223977ms)
+✔ review hash binds every selected recipient, owner, supply, chain and registry (6.452116ms)
+✖ issue #10: reviewed recipients replace zero template placeholders before derivation validation (1.71367ms)
+✔ zero selected leftover receiver is still rejected at the policy boundary (2.45906ms)
+✔ programmatic zero selected receiver is refused instead of bypassing final SDK validation (0.913719ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 9
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 837.413539
+
+✖ failing tests:
+
+test at tests/atomic-team.test.ts:1:4229
+✖ issue #10: atomic preview accepts a reviewed receiver replacing a zero template placeholder (1.707651ms)
+  RangeError [Error]: Ammora V4 fee, recipient, vesting, or migration policy is invalid
+      at assertAmmoraV4Config (file://<base-install>/@ammora-protocol/sdk/dist/chunk-USSTFV3I.js:1:22261)
+      at assertLaunchCapacity (<workspace>/043/src/launch/launch-capacity.ts:5:3)
+      at deriveConfigFromTemplate (<workspace>/043/src/launch/config-from-template.ts:71:3)
+      at planTeamConfig (<workspace>/043/src/launch/team/policy.ts:54:19)
+      at prepareTeamAtomicFirstBuy (<workspace>/043/src/launch/team/atomic-policy.ts:22:16)
+      at TestContext.<anonymous> (<workspace>/043/tests/atomic-team.test.ts:62:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/team-recipients.test.ts:1:4716
+✖ issue #10: reviewed recipients replace zero template placeholders before derivation validation (1.71367ms)
+  RangeError [Error]: Ammora V4 fee, recipient, vesting, or migration policy is invalid
+      at assertAmmoraV4Config (file://<base-install>/@ammora-protocol/sdk/dist/chunk-USSTFV3I.js:1:22261)
+      at assertLaunchCapacity (<workspace>/043/src/launch/launch-capacity.ts:5:3)
+      at deriveConfigFromTemplate (<workspace>/043/src/launch/config-from-template.ts:71:3)
+      at planTeamConfig (<workspace>/043/src/launch/team/policy.ts:54:19)
+      at build (<workspace>/043/tests/team-recipients.test.ts:17:136)
+      at TestContext.<anonymous> (<workspace>/043/tests/team-recipients.test.ts:78:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)

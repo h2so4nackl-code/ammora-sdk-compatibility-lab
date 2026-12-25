@@ -1,0 +1,7 @@
+{
+  "status": "SEMANTIC_MATCH",
+  "baseline": "853f76657f7bfb697fa18d2acc3722e5c41d3076837acea19361bec4792920e9",
+  "candidate": "853f76657f7bfb697fa18d2acc3722e5c41d3076837acea19361bec4792920e9",
+  "manifestMatches": true,
+  "scope": "Observed facts only; log durations and whitespace do not change the semantic digest."
+}

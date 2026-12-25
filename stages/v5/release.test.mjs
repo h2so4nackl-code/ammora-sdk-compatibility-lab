@@ -1,0 +1,13 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {decideRelease,csvCell,escapeHtml,renderCsv,renderHtml} from "./release-core.mjs";
+const good={reference:"PASS_REPRODUCED_REFERENCE",matrix:"BLOCK_UPGRADE",patch:"PATCH_SCOPE_AND_LOCAL_CONTROLS_PASS",semantic:"SEMANTIC_MATCH",testsReady:true};
+const s={...decideRelease(good),totalTests:168,testsPassed:166,expectedFailures:2,capabilityRows:[{workflow:"x",member:"foo",baselineRuntime:"function",candidateRuntime:"undefined",status:"BLOCK_CAPABILITY"}],workflows:[{workflow:"x",status:"BLOCK_WORKFLOW",blocked:["foo"],signatureDrift:[]}],namespaceChanges:[{name:"index",baselineExports:2,candidateExports:1,removed:["foo"],added:[]}],replay:{identicalRows:43},patch:{testsPassed:36,observations:["local only"]},sourceRevision:"public revision",semanticSha256:"a".repeat(64)};
+test("reproduced reference intentionally exits blocked",()=>assert.deepEqual(decideRelease(good),{qualification:"PASS_REPRODUCED_REFERENCE",sdkUpgrade:"BLOCK_UPGRADE",exitCode:1}));
+for(const key of Object.keys(good))test("missing or changed "+key+" cannot qualify release",()=>{const bad={...good};delete bad[key];assert.equal(decideRelease(bad).exitCode,2);});
+test("CSV doubles quotes and neutralizes spreadsheet-formula prefixes",()=>{assert.equal(csvCell('a"b'),'"a""b"');for(const prefix of ["=1","+1","-1","@SUM(A1)","\t=1"])assert.equal(csvCell(prefix)[1],"'")});
+test("HTML escapes every metacharacter",()=>assert.equal(escapeHtml('<a x="q">&\''),'&lt;a x=&quot;q&quot;&gt;&amp;&#39;'));
+test("rendered dashboard contains explicit BLOCK_UPGRADE and scoped disclaimer",()=>{const html=renderHtml(s);assert.match(html,/SDK decision: BLOCK_UPGRADE/);assert.match(html,/No signing, wallet, live RPC/);assert.match(html,/default-src 'none'/)});
+test("malicious report string cannot create executable markup",()=>{const html=renderHtml({...s,sourceRevision:"<script>alert(1)</script>",workflows:[{workflow:"<img src=x onerror=alert(1)>",status:"blocked",blocked:[],signatureDrift:[]}]});assert.doesNotMatch(html,/<script>|<img /);assert.match(html,/&lt;script&gt;/)});
+test("CSV covers one header and every actual capability member",()=>{const csv=renderCsv(s);assert.equal(csv.trimEnd().split("\r\n").length,2);assert.match(csv,/"foo","function","undefined","BLOCK_CAPABILITY"/)});
+test("dashboard output deterministic for same observed facts",()=>assert.equal(renderHtml(s),renderHtml(structuredClone(s))));

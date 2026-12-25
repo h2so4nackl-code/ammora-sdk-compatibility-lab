@@ -1,0 +1,63 @@
+{
+  "version": "20.0.0",
+  "qualification": "PASS_REPRODUCED_REFERENCE",
+  "sdkUpgrade": "BLOCK_UPGRADE",
+  "totalTests": 221,
+  "passed": 219,
+  "expectedFailures": 2,
+  "unexpectedFailures": 0,
+  "probeSha256": "805aa6545c0edb9b6cd1854434514192d3ff3fdd88e611f0c2fcd4f9bc4de751",
+  "review": [
+    {
+      "group": "dependency",
+      "status": "MATCH_CHECKED",
+      "count": 0
+    },
+    {
+      "group": "license-metadata",
+      "status": "MATCH_CHECKED",
+      "count": 0
+    },
+    {
+      "group": "runtime-export",
+      "status": "BLOCK",
+      "count": 4
+    },
+    {
+      "group": "abi-wire",
+      "status": "REVIEW",
+      "count": 3
+    },
+    {
+      "group": "compile",
+      "status": "BLOCK",
+      "count": 8
+    },
+    {
+      "group": "source-reference",
+      "status": "OBSERVED_ONLY",
+      "count": 12
+    },
+    {
+      "group": "declarations",
+      "status": "REVIEW",
+      "count": 4
+    },
+    {
+      "group": "codec",
+      "status": "REVIEW",
+      "count": 2
+    },
+    {
+      "group": "onchain-bytecode",
+      "status": "NOT_CHECKED",
+      "count": 0
+    },
+    {
+      "group": "signing-or-funds",
+      "status": "NOT_CHECKED",
+      "count": 0
+    }
+  ],
+  "scope": "Pinned offline SDK evidence; local pure calldata codec fixtures only. No blockchain, wallet, signing or production qualification."
+}

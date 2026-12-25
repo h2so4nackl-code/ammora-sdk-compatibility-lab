@@ -1,0 +1,53 @@
+name: Pinned offline qualification
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Extract exact tracked files outside git metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/ammora-kit"
+          git archive --format=tar HEAD | tar -xf - -C "$RUNNER_TEMP/ammora-kit"
+          cd "$RUNNER_TEMP/ammora-kit"
+          node verify-release.mjs
+          node --test stages/v10/reference.test.mjs
+          node prepare-profiles.mjs "$RUNNER_TEMP/ammora-deps"
+      - name: Install pinned dependencies without lifecycle scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          for profile in 043 044; do
+            npm ci --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/ammora-deps/$profile"
+          done
+      - name: Reproduce blocked upgrade and verify complete report
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/ammora-kit"
+          result=0
+          node qualify-v20.mjs "$RUNNER_TEMP/ammora-deps/043/node_modules" "$RUNNER_TEMP/ammora-deps/044/node_modules" "$RUNNER_TEMP/ammora-report" || result=$?
+          test "$result" = 1
+          node verify-v20.mjs "$RUNNER_TEMP/ammora-report"
+      - name: Retain verified report
+        if: success()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: ammora-v20-qualification
+          path: ${{ runner.temp }}/ammora-report/
+          if-no-files-found: error
+          retention-days: 7

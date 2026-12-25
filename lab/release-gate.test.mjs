@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {namedImports,compare} from "./release-gate.mjs";
+const root="@ammora-protocol/sdk";
+test("runtime aliases and type-only imports are distinguished",()=>assert.deepEqual(namedImports('import type { Foo } from "@ammora-protocol/sdk"; import { Bar as baz, type Q, run } from "@ammora-protocol/sdk/partner"; import {notSDK} from "other";','a.ts'),[{module:root+"/partner",name:"Bar",file:"a.ts"},{module:root+"/partner",name:"run",file:"a.ts"}]));
+test("removed export is detected and source coordinates deduplicated",()=>{const f=()=>0;const uses=[{module:root,name:"a",file:"f"},{module:root,name:"a",file:"f"},{module:root,name:"a",file:"g"}];const r=compare(uses,{[root]:{a:f}},{[root]:{}},[]);assert.equal(r.distinctRuntimeImports,1);assert.deepEqual(r.missing[0].files,["f","g"]);assert.equal(r.compatibleAtCheckedSurface,false);});
+test("method removal is detected separately",()=>{class A{run(){}}class B{}const r=compare([],{[root]:{A}},{[root]:{A:B}},[["A","run"]]);assert.equal(r.methodResults[0].candidateType,"undefined");assert.equal(r.compatibleAtCheckedSurface,false);});
+test("unchanged checked surface passes with no claims outside scope",()=>{const r=compare([{module:root,name:"a",file:"f"}],{[root]:{a:1}},{[root]:{a:2}},[]);assert.equal(r.compatibleAtCheckedSurface,true);});
+test("already missing is not a new regression, but blocks compatibility",()=>{const r=compare([{module:root,name:"a",file:"f"}],{[root]:{}},{[root]:{}},[]);assert.equal(r.missing.length,0);assert.equal(r.alreadyMissing.length,1);assert.equal(r.compatibleAtCheckedSurface,false);});
+test("changed runtime kind is flagged",()=>{const r=compare([{module:root,name:"a",file:"f"}],{[root]:{a:()=>1}},{[root]:{a:1}},[]);assert.equal(r.typeChanges.length,1);assert.equal(r.compatibleAtCheckedSurface,false);});

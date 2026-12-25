@@ -1,0 +1,80 @@
+diff --git a/src/launch/team/policy.ts b/src/launch/team/policy.ts
+index acf9942..080969c 100644
+--- a/src/launch/team/policy.ts
++++ b/src/launch/team/policy.ts
+@@ -51,13 +51,19 @@ export const planTeamConfig = (
+   if (target.chainId !== policy.chainId || target.registry.toLowerCase() !== policy.registry.toLowerCase()) throw new Error("recipient policy chain/registry does not match the selected deployment");
+   if (template.configId !== BigInt(policy.templateId) || template.configHash.toLowerCase() !== policy.templateHash.toLowerCase()) throw new Error("template identity/hash does not match the reviewed recipient policy");
+   if (!template.enabled) throw new Error("template Config is disabled");
+-  const derived = deriveConfigFromTemplate(template, saleSupply, quoteThreshold);
+-  const config = {
+-    ...derived.config,
+-    partnerRecipient: policy.partnerRecipient,
+-    leftoverReceiver: policy.leftoverReceiver,
+-    liquidityDistribution: { ...derived.config.liquidityDistribution, partner: policy.liquidityPartner },
++  // Verify the actual registry snapshot above, then apply the reviewed recipient
++  // policy to a separate input before derivation performs full SDK validation.
++  // Some templates intentionally carry zero placeholder recipients.
++  const selectedTemplate = {
++    config: {
++      ...template.config,
++      partnerRecipient: policy.partnerRecipient,
++      leftoverReceiver: policy.leftoverReceiver,
++      liquidityDistribution: { ...template.config.liquidityDistribution, partner: policy.liquidityPartner },
++    },
+   };
++  const derived = deriveConfigFromTemplate(selectedTemplate, saleSupply, quoteThreshold);
++  const config = derived.config;
+   assertLaunchCapacity(config, derived.curve);
+   const transaction = { to: policy.registry, ...buildCreateAmmoraV4Config(config, derived.curve, policy.configOwner) };
+   // Bind the review to chain, target, value and exact calldata; a changed recipient,
+diff --git a/tests/atomic-team.test.ts b/tests/atomic-team.test.ts
+index 094c798..3f074a8 100644
+--- a/tests/atomic-team.test.ts
++++ b/tests/atomic-team.test.ts
+@@ -53,3 +53,14 @@ test("review approval binds recipients, metadata, amounts, target and expiry",as
+   }
+   assert.notEqual(prepareTeamAtomicFirstBuy(template,policy,{...target,firstBuyExecutor:addr(9)},input).reviewHash,original.reviewHash);
+ });
++
++test("issue #10: atomic preview accepts a reviewed receiver replacing a zero template placeholder",async()=>{
++  const valid=await load();
++  const expected=prepareTeamAtomicFirstBuy(valid,policy,target,input);
++  const placeholder={...valid,config:{...valid.config,leftoverReceiver:zeroAddress}};
++  const before=structuredClone(placeholder);
++  const result=prepareTeamAtomicFirstBuy(placeholder,policy,target,input);
++  assert.deepEqual(result.parameters,expected.parameters);
++  assert.equal(result.reviewHash,expected.reviewHash);
++  assert.deepEqual(placeholder,before);
++});
+diff --git a/tests/team-recipients.test.ts b/tests/team-recipients.test.ts
+index 72ead08..e0654f7 100644
+--- a/tests/team-recipients.test.ts
++++ b/tests/team-recipients.test.ts
+@@ -68,3 +68,26 @@ test("review hash binds every selected recipient, owner, supply, chain and regis
+     assert.notEqual(plan.reviewHash, original.reviewHash);
+   }
+ });
++
++test("issue #10: reviewed recipients replace zero template placeholders before derivation validation", async () => {
++  const snapshot = await load();
++  const validPlan = build(snapshot);
++  const placeholder = { ...snapshot, config: { ...snapshot.config, leftoverReceiver: '0x0000000000000000000000000000000000000000' as Address } };
++  const before = structuredClone(placeholder);
++  assert.throws(() => deriveConfigFromTemplate(placeholder, 750_000_000_000_000_000n, 6_500_000_000_000_000_000n), /invalid/);
++  const plan = build(placeholder);
++  assert.deepEqual(plan.config, validPlan.config);
++  assert.deepEqual(plan.curve, validPlan.curve);
++  assert.equal(plan.transaction.data, validPlan.transaction.data);
++  assert.deepEqual(placeholder, before);
++});
++
++test("zero selected leftover receiver is still rejected at the policy boundary", async () => {
++  assert.throws(() => parseTeamRecipientPolicy({...policyInput,leftoverReceiver:'0x0000000000000000000000000000000000000000'}), /leftoverReceiver/);
++});
++
++test("programmatic zero selected receiver is refused instead of bypassing final SDK validation", async()=>{
++  const snapshot=await load();
++  const policy={...parseTeamRecipientPolicy(policyInput),leftoverReceiver:'0x0000000000000000000000000000000000000000' as Address};
++  assert.throws(()=>build(snapshot,policy),/invalid/);
++});

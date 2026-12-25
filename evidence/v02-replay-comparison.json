@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "snapshotSha256": "91832cca13266709595e9628a1fd89205f98f341bb62d0a0cf966e7ac151359c",
+  "blockNumber": "44825043",
+  "blockHash": "0x694ecd5451b7ff8245c5e5f49211052324063797da0f22e6e333bcf51c68bbc8",
+  "baselineSdk": "0.4.3",
+  "candidateSdk": "0.4.4",
+  "configs": 16,
+  "identicalRows": 43,
+  "comparedRows": 43,
+  "different": [],
+  "unresolvedRows": 0,
+  "status": "MATCH_CHECKED_ROWS",
+  "scope": "Offline comparison only; matching rejected or disabled cases do not qualify deployment."
+}

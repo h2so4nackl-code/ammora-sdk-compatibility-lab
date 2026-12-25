@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "workflows": [
+    {"name":"config-authoring","members":["assertAmmoraV4Config","buildSingleSegmentCurve","maxBaseOutput","buildCreateAmmoraV4Config","getAmmoraV4ConfigAtBlock","parseAmmoraV4ConfigCreatedReceipt","verifyAmmoraV4CoreAtBlock"]},
+    {"name":"curve-preflight","members":["AmmoraV4LaunchCurveClient.getStateAtBlock","AmmoraV4LaunchCurveClient.inspectExactInputAtBlock","AmmoraV4LaunchCurveClient.quoteExactInputAtBlock","AmmoraV4LaunchCurveClient.planSwapExactInput","simulateAmmoraV4TerminalRecoveryAtBlock"]},
+    {"name":"graduation","members":["AmmoraV4LaunchCurveClient.getMigrationProgressAtBlock","AmmoraV4LaunchCurveClient.planMigrateAtBlock","parseAmmoraV4MigratedReceipt","resolveAmmoraV4ConcentratedMigrationPositionsReceipt"]},
+    {"name":"fee-reconciliation","members":["previewAmmoraLaunchFeeDistribution","previewAmmoraGraduatedFeeDistribution","verifyGiwaSepoliaAutoRouteFeeVaultAtBlock","buildClaimFeeVaultFor","resolveAmmoraPortableFeeVaultClaimReceipt"]},
+    {"name":"lifecycle-planning","members":["AmmoraPortableLifecyclePlanner.planConfigRegistration","AmmoraPortableLifecyclePlanner.planAtomicFirstBuy","AmmoraPortableLifecyclePlanner.planExistingConfigAtomicFirstBuy","AmmoraPortableLifecyclePlanner.planMigration","AmmoraPortableLifecyclePlanner.discoverGraduatedPool","AmmoraPortableLifecyclePlanner.planFeeVaultClaim"]},
+    {"name":"discovery-and-indexing","members":["AmmoraDataApiClient.getChains","AmmoraDataApiClient.getIndexerStatus","AmmoraDataApiClient.getAmmV4Configs","AmmoraDataApiClient.getTokenHolders","AmmoraDataApiClient.getLaunchLedger","AmmoraDataApiClient.getLaunchWalletTrades"]}
+  ]
+}

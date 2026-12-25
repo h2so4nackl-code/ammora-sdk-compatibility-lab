@@ -1,0 +1,812 @@
+{
+  "schemaVersion": 3,
+  "scope": "Runtime member presence and TypeScript declaration type identity only. No method is called; not execution, semantics or transaction authorization.",
+  "profiles": {
+    "baseline": "0.4.3",
+    "candidate": "0.4.4"
+  },
+  "probeSha256": "f1c203355c1bd22c79f29834e6b7a26794e3e390a6859f68cffb26d5fc109626",
+  "checkedMembers": 33,
+  "workflows": [
+    {
+      "workflow": "config-authoring",
+      "members": 7,
+      "status": "PRESENT_CHECKED_SCOPE",
+      "blocked": [],
+      "signatureDrift": []
+    },
+    {
+      "workflow": "curve-preflight",
+      "members": 5,
+      "status": "BLOCK_WORKFLOW",
+      "blocked": [
+        "AmmoraV4LaunchCurveClient.inspectExactInputAtBlock",
+        "simulateAmmoraV4TerminalRecoveryAtBlock"
+      ],
+      "signatureDrift": [
+        "AmmoraV4LaunchCurveClient.planSwapExactInput"
+      ]
+    },
+    {
+      "workflow": "graduation",
+      "members": 4,
+      "status": "PRESENT_CHECKED_SCOPE",
+      "blocked": [],
+      "signatureDrift": []
+    },
+    {
+      "workflow": "fee-reconciliation",
+      "members": 5,
+      "status": "BLOCK_WORKFLOW",
+      "blocked": [
+        "verifyGiwaSepoliaAutoRouteFeeVaultAtBlock"
+      ],
+      "signatureDrift": []
+    },
+    {
+      "workflow": "lifecycle-planning",
+      "members": 6,
+      "status": "PRESENT_CHECKED_SCOPE",
+      "blocked": [],
+      "signatureDrift": []
+    },
+    {
+      "workflow": "discovery-and-indexing",
+      "members": 6,
+      "status": "PRESENT_CHECKED_SCOPE",
+      "blocked": [],
+      "signatureDrift": []
+    }
+  ],
+  "rows": [
+    {
+      "workflow": "config-authoring",
+      "member": "assertAmmoraV4Config",
+      "baseline": {
+        "workflow": "config-authoring",
+        "member": "assertAmmoraV4Config",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(config: SDK.AmmoraV4Config, segments?: readonly SDK.AmmoraV4Segment[]) => void",
+        "signatureSha256": "b7f72605f486e37bafe2514be3d37a59b1caf9ddd4cbd29fb8244d9ef44de835"
+      },
+      "candidate": {
+        "workflow": "config-authoring",
+        "member": "assertAmmoraV4Config",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(config: SDK.AmmoraV4Config, segments?: readonly SDK.AmmoraV4Segment[]) => void",
+        "signatureSha256": "b7f72605f486e37bafe2514be3d37a59b1caf9ddd4cbd29fb8244d9ef44de835"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "config-authoring",
+      "member": "buildSingleSegmentCurve",
+      "baseline": {
+        "workflow": "config-authoring",
+        "member": "buildSingleSegmentCurve",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(initialSqrtPrice: bigint, saleSupply: bigint, migrationQuoteThreshold: bigint) => SDK.Segment[]",
+        "signatureSha256": "32985b24827dcee1157e8e00a3e6289307361b49de29e521b2b3658f81561ba2"
+      },
+      "candidate": {
+        "workflow": "config-authoring",
+        "member": "buildSingleSegmentCurve",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(initialSqrtPrice: bigint, saleSupply: bigint, migrationQuoteThreshold: bigint) => SDK.Segment[]",
+        "signatureSha256": "32985b24827dcee1157e8e00a3e6289307361b49de29e521b2b3658f81561ba2"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "config-authoring",
+      "member": "maxBaseOutput",
+      "baseline": {
+        "workflow": "config-authoring",
+        "member": "maxBaseOutput",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(segments: readonly SDK.Segment[], current: bigint) => bigint",
+        "signatureSha256": "770b5a04d343dbdd5e45110178f12e5b019644788b91900dc2a89775d8ee3bc1"
+      },
+      "candidate": {
+        "workflow": "config-authoring",
+        "member": "maxBaseOutput",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(segments: readonly SDK.Segment[], current: bigint) => bigint",
+        "signatureSha256": "770b5a04d343dbdd5e45110178f12e5b019644788b91900dc2a89775d8ee3bc1"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "config-authoring",
+      "member": "buildCreateAmmoraV4Config",
+      "baseline": {
+        "workflow": "config-authoring",
+        "member": "buildCreateAmmoraV4Config",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(config: SDK.AmmoraV4Config, segments: readonly SDK.AmmoraV4Segment[], configOwner: import(\"<node_modules>/viem/_types/index\").Address) => { readonly data: import(\"<node_modules>/viem/_types/index\").Hex; }",
+        "signatureSha256": "4ac440508c75faf1be1158f5dda2bfec2798c85699fa1a2245e82105a528a8ee"
+      },
+      "candidate": {
+        "workflow": "config-authoring",
+        "member": "buildCreateAmmoraV4Config",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(config: SDK.AmmoraV4Config, segments: readonly SDK.AmmoraV4Segment[], configOwner: import(\"<node_modules>/viem/_types/index\").Address) => { readonly data: import(\"<node_modules>/viem/_types/index\").Hex; }",
+        "signatureSha256": "4ac440508c75faf1be1158f5dda2bfec2798c85699fa1a2245e82105a528a8ee"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "config-authoring",
+      "member": "getAmmoraV4ConfigAtBlock",
+      "baseline": {
+        "workflow": "config-authoring",
+        "member": "getAmmoraV4ConfigAtBlock",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(client: import(\"<node_modules>/viem/_types/index\").PublicClient, registryAddress: import(\"<node_modules>/viem/_types/index\").Address, configId: bigint, blockNumber: bigint) => Promise<SDK.AmmoraV4ConfigSnapshot>",
+        "signatureSha256": "314fdb867939cf896f1644738ad06a44272ae30cfda760c6ee5a013fe584a86f"
+      },
+      "candidate": {
+        "workflow": "config-authoring",
+        "member": "getAmmoraV4ConfigAtBlock",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(client: import(\"<node_modules>/viem/_types/index\").PublicClient, registryAddress: import(\"<node_modules>/viem/_types/index\").Address, configId: bigint, blockNumber: bigint) => Promise<SDK.AmmoraV4ConfigSnapshot>",
+        "signatureSha256": "314fdb867939cf896f1644738ad06a44272ae30cfda760c6ee5a013fe584a86f"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "config-authoring",
+      "member": "parseAmmoraV4ConfigCreatedReceipt",
+      "baseline": {
+        "workflow": "config-authoring",
+        "member": "parseAmmoraV4ConfigCreatedReceipt",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(receipt: import(\"<node_modules>/viem/_types/index\").TransactionReceipt, registryAddress: import(\"<node_modules>/viem/_types/index\").Address) => SDK.AmmoraV4ConfigReceipt",
+        "signatureSha256": "2401b0c1afcd3fd657c6c08ceacc64b6244d060a5b09985f1ad5a8f213316edc"
+      },
+      "candidate": {
+        "workflow": "config-authoring",
+        "member": "parseAmmoraV4ConfigCreatedReceipt",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(receipt: import(\"<node_modules>/viem/_types/index\").TransactionReceipt, registryAddress: import(\"<node_modules>/viem/_types/index\").Address) => SDK.AmmoraV4ConfigReceipt",
+        "signatureSha256": "2401b0c1afcd3fd657c6c08ceacc64b6244d060a5b09985f1ad5a8f213316edc"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "config-authoring",
+      "member": "verifyAmmoraV4CoreAtBlock",
+      "baseline": {
+        "workflow": "config-authoring",
+        "member": "verifyAmmoraV4CoreAtBlock",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(client: import(\"<node_modules>/viem/_types/index\").PublicClient, addresses: SDK.AmmoraV4CoreAddresses, blockNumber: bigint) => Promise<{ readonly addresses: SDK.AmmoraV4CoreAddresses; readonly asOfBlock: bigint; }>",
+        "signatureSha256": "76575825b8d13f826922ae9eedfb5f30de3422903184458f90a8c6127630970d"
+      },
+      "candidate": {
+        "workflow": "config-authoring",
+        "member": "verifyAmmoraV4CoreAtBlock",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(client: import(\"<node_modules>/viem/_types/index\").PublicClient, addresses: SDK.AmmoraV4CoreAddresses, blockNumber: bigint) => Promise<{ readonly addresses: SDK.AmmoraV4CoreAddresses; readonly asOfBlock: bigint; }>",
+        "signatureSha256": "76575825b8d13f826922ae9eedfb5f30de3422903184458f90a8c6127630970d"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "curve-preflight",
+      "member": "AmmoraV4LaunchCurveClient.getStateAtBlock",
+      "baseline": {
+        "workflow": "curve-preflight",
+        "member": "AmmoraV4LaunchCurveClient.getStateAtBlock",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(blockNumber: bigint) => Promise<SDK.AmmoraV4LaunchCurveState>",
+        "signatureSha256": "88d77ca5e027904e2704ddfc705c7146183e8f4e15a01fe70ac25ecf9bc6b53e"
+      },
+      "candidate": {
+        "workflow": "curve-preflight",
+        "member": "AmmoraV4LaunchCurveClient.getStateAtBlock",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(blockNumber: bigint) => Promise<SDK.AmmoraV4LaunchCurveState>",
+        "signatureSha256": "88d77ca5e027904e2704ddfc705c7146183e8f4e15a01fe70ac25ecf9bc6b53e"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "curve-preflight",
+      "member": "AmmoraV4LaunchCurveClient.inspectExactInputAtBlock",
+      "baseline": {
+        "workflow": "curve-preflight",
+        "member": "AmmoraV4LaunchCurveClient.inspectExactInputAtBlock",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(includedAmountIn: bigint, baseForQuote: boolean, blockNumber: bigint) => Promise<{ state: SDK.AmmoraV4LaunchCurveState; quote: SDK.AmmoraV4ExactInputQuote; fill: SDK.AmmoraV4ExactInputFill; wouldLeaveTerminalDust: boolean; }>",
+        "signatureSha256": "8bcb607a893478d3fe2f48fb68a677ee414b91234f68624f9829b43dd9e3fe78"
+      },
+      "candidate": {
+        "workflow": "curve-preflight",
+        "member": "AmmoraV4LaunchCurveClient.inspectExactInputAtBlock",
+        "runtime": "undefined",
+        "diagnostics": [
+          {
+            "code": 2339,
+            "message": "Property 'inspectExactInputAtBlock' does not exist on type 'AmmoraV4LaunchCurveClient'."
+          }
+        ],
+        "signature": null,
+        "signatureSha256": null
+      },
+      "status": "BLOCK_CAPABILITY"
+    },
+    {
+      "workflow": "curve-preflight",
+      "member": "AmmoraV4LaunchCurveClient.quoteExactInputAtBlock",
+      "baseline": {
+        "workflow": "curve-preflight",
+        "member": "AmmoraV4LaunchCurveClient.quoteExactInputAtBlock",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(includedAmountIn: bigint, baseForQuote: boolean, blockNumber: bigint) => Promise<SDK.AmmoraV4ExactInputQuote>",
+        "signatureSha256": "e9e0bb8d4895f80031a8e31be3f0ced0768fd942ec329b361ac7df5f6aa776dc"
+      },
+      "candidate": {
+        "workflow": "curve-preflight",
+        "member": "AmmoraV4LaunchCurveClient.quoteExactInputAtBlock",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(includedAmountIn: bigint, baseForQuote: boolean, blockNumber: bigint) => Promise<SDK.AmmoraV4ExactInputQuote>",
+        "signatureSha256": "e9e0bb8d4895f80031a8e31be3f0ced0768fd942ec329b361ac7df5f6aa776dc"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "curve-preflight",
+      "member": "AmmoraV4LaunchCurveClient.planSwapExactInput",
+      "baseline": {
+        "workflow": "curve-preflight",
+        "member": "AmmoraV4LaunchCurveClient.planSwapExactInput",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(parameters: { readonly includedAmountIn: bigint; readonly baseForQuote: boolean; readonly allowPartialFill: boolean; readonly slippageBps: number; readonly recipient: import(\"<node_modules>/viem/_types/index\").Address; readonly deadline: bigint; readonly referrer?: import(\"<node_modules>/viem/_types/index\").Address; }) => Promise<{ readonly quote: SDK.AmmoraV4ExactInputQuote & { readonly minimumAmountOut: bigint; }; readonly fill: SDK.AmmoraV4ExactInputFill; readonly transaction: SDK.AmmoraTransaction; readonly approvalRequirement: SDK.ERC20ApprovalRequirement; readonly approvalRequirements: readonly [SDK.ERC20ApprovalRequirement]; }>",
+        "signatureSha256": "c5532d53b6a45316930450d20a3b6c9b31eebc88db93fcc8d379f1ec87de53b5"
+      },
+      "candidate": {
+        "workflow": "curve-preflight",
+        "member": "AmmoraV4LaunchCurveClient.planSwapExactInput",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(parameters: { readonly includedAmountIn: bigint; readonly baseForQuote: boolean; readonly allowPartialFill: boolean; readonly slippageBps: number; readonly recipient: import(\"<node_modules>/viem/_types/index\").Address; readonly deadline: bigint; readonly referrer?: import(\"<node_modules>/viem/_types/index\").Address; }) => Promise<{ readonly quote: SDK.AmmoraV4ExactInputQuote & { readonly minimumAmountOut: bigint; }; readonly transaction: SDK.AmmoraTransaction; readonly approvalRequirement: SDK.ERC20ApprovalRequirement; readonly approvalRequirements: readonly [SDK.ERC20ApprovalRequirement]; }>",
+        "signatureSha256": "309d8149e7cb7cb6d1b62669888e926edb86870b19f199f7b61a0ddc52cec5e6"
+      },
+      "status": "REVIEW_SIGNATURE_DRIFT"
+    },
+    {
+      "workflow": "curve-preflight",
+      "member": "simulateAmmoraV4TerminalRecoveryAtBlock",
+      "baseline": {
+        "workflow": "curve-preflight",
+        "member": "simulateAmmoraV4TerminalRecoveryAtBlock",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(client: import(\"<node_modules>/viem/_types/index\").PublicClient, input: { chainId: number; helper: import(\"<node_modules>/viem/_types/index\").Address; helperRuntimeCodeHash: import(\"<node_modules>/viem/_types/index\").Hex; launchFactory: import(\"<node_modules>/viem/_types/index\").Address; factoryRuntimeCodeHash: import(\"<node_modules>/viem/_types/index\").Hex; feePolicy: import(\"<node_modules>/viem/_types/index\").Address; account: import(\"<node_modules>/viem/_types/index\").Address; curve: import(\"<node_modules>/viem/_types/index\").Address; baseIn: bigint; minimumQuoteOut: bigint; maximumQuoteTopUp: bigint; minimumBaseOut: bigint; deadline: bigint; }, blockNumber: bigint) => Promise<{ pool: `0x${string}`; quoteTopUp: bigint; baseOut: bigint; asOfBlock: bigint; blockHash: `0x${string}`; transaction: { to: `0x${string}`; data: `0x${string}`; }; }>",
+        "signatureSha256": "84de9fa0f229efa0917f693ff6e0be5018f0e3747f4f5ae1188d466a76ebca95"
+      },
+      "candidate": {
+        "workflow": "curve-preflight",
+        "member": "simulateAmmoraV4TerminalRecoveryAtBlock",
+        "runtime": "undefined",
+        "diagnostics": [
+          {
+            "code": 2339,
+            "message": "Property 'simulateAmmoraV4TerminalRecoveryAtBlock' does not exist on type 'typeof import(\"<node_modules>/@ammora-protocol/sdk/dist/index\", { with: { \"resolution-mode\": \"import\" } })'."
+          }
+        ],
+        "signature": null,
+        "signatureSha256": null
+      },
+      "status": "BLOCK_CAPABILITY"
+    },
+    {
+      "workflow": "graduation",
+      "member": "AmmoraV4LaunchCurveClient.getMigrationProgressAtBlock",
+      "baseline": {
+        "workflow": "graduation",
+        "member": "AmmoraV4LaunchCurveClient.getMigrationProgressAtBlock",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(blockNumber: bigint) => Promise<{ ready: boolean; migrated: boolean; current: bigint; target: bigint; progressBps: number; canonicalPool: `0x${string}`; asOfBlock: bigint; }>",
+        "signatureSha256": "269c6a20556e80391e53f28f23993eeb3316da74299dfa3d05e08470c0c085c0"
+      },
+      "candidate": {
+        "workflow": "graduation",
+        "member": "AmmoraV4LaunchCurveClient.getMigrationProgressAtBlock",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(blockNumber: bigint) => Promise<{ ready: boolean; migrated: boolean; current: bigint; target: bigint; progressBps: number; canonicalPool: `0x${string}`; asOfBlock: bigint; }>",
+        "signatureSha256": "269c6a20556e80391e53f28f23993eeb3316da74299dfa3d05e08470c0c085c0"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "graduation",
+      "member": "AmmoraV4LaunchCurveClient.planMigrateAtBlock",
+      "baseline": {
+        "workflow": "graduation",
+        "member": "AmmoraV4LaunchCurveClient.planMigrateAtBlock",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(blockNumber: bigint) => Promise<{ readonly transaction: SDK.AmmoraTransaction; readonly asOfBlock: bigint; }>",
+        "signatureSha256": "deefc5e24a0d5a2b46e6a2e4943e736ef0b7c6c3647e05b1dbd5396ebfb5da11"
+      },
+      "candidate": {
+        "workflow": "graduation",
+        "member": "AmmoraV4LaunchCurveClient.planMigrateAtBlock",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(blockNumber: bigint) => Promise<{ readonly transaction: SDK.AmmoraTransaction; readonly asOfBlock: bigint; }>",
+        "signatureSha256": "deefc5e24a0d5a2b46e6a2e4943e736ef0b7c6c3647e05b1dbd5396ebfb5da11"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "graduation",
+      "member": "parseAmmoraV4MigratedReceipt",
+      "baseline": {
+        "workflow": "graduation",
+        "member": "parseAmmoraV4MigratedReceipt",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(receipt: import(\"<node_modules>/viem/_types/index\").TransactionReceipt, curveAddress: import(\"<node_modules>/viem/_types/index\").Address) => SDK.AmmoraV4MigrationReceipt",
+        "signatureSha256": "e71295236aeec69a7464e1bd67e7781b151121b280c32714d4a74c7738d2bdd3"
+      },
+      "candidate": {
+        "workflow": "graduation",
+        "member": "parseAmmoraV4MigratedReceipt",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(receipt: import(\"<node_modules>/viem/_types/index\").TransactionReceipt, curveAddress: import(\"<node_modules>/viem/_types/index\").Address) => SDK.AmmoraV4MigrationReceipt",
+        "signatureSha256": "e71295236aeec69a7464e1bd67e7781b151121b280c32714d4a74c7738d2bdd3"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "graduation",
+      "member": "resolveAmmoraV4ConcentratedMigrationPositionsReceipt",
+      "baseline": {
+        "workflow": "graduation",
+        "member": "resolveAmmoraV4ConcentratedMigrationPositionsReceipt",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(parameters: { readonly chainId: number; readonly receipt: import(\"<node_modules>/viem/_types/index\").TransactionReceipt; readonly expectedTransactionHash: import(\"<node_modules>/viem/_types/index\").Hex; readonly curve: import(\"<node_modules>/viem/_types/index\").Address; readonly positionManager: import(\"<node_modules>/viem/_types/index\").Address; readonly canonicalPool: import(\"<node_modules>/viem/_types/index\").Address; readonly creator: import(\"<node_modules>/viem/_types/index\").Address; readonly partner: import(\"<node_modules>/viem/_types/index\").Address; }) => SDK.AmmoraConcentratedMigrationPositionReceipt",
+        "signatureSha256": "24d0f28fc8e01e1a00ad9655ad1366e6031a7e83ca8601a6adf413d215eda388"
+      },
+      "candidate": {
+        "workflow": "graduation",
+        "member": "resolveAmmoraV4ConcentratedMigrationPositionsReceipt",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(parameters: { readonly chainId: number; readonly receipt: import(\"<node_modules>/viem/_types/index\").TransactionReceipt; readonly expectedTransactionHash: import(\"<node_modules>/viem/_types/index\").Hex; readonly curve: import(\"<node_modules>/viem/_types/index\").Address; readonly positionManager: import(\"<node_modules>/viem/_types/index\").Address; readonly canonicalPool: import(\"<node_modules>/viem/_types/index\").Address; readonly creator: import(\"<node_modules>/viem/_types/index\").Address; readonly partner: import(\"<node_modules>/viem/_types/index\").Address; }) => SDK.AmmoraConcentratedMigrationPositionReceipt",
+        "signatureSha256": "24d0f28fc8e01e1a00ad9655ad1366e6031a7e83ca8601a6adf413d215eda388"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "fee-reconciliation",
+      "member": "previewAmmoraLaunchFeeDistribution",
+      "baseline": {
+        "workflow": "fee-reconciliation",
+        "member": "previewAmmoraLaunchFeeDistribution",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(totalFee: bigint, creatorShareOfNonProtocolBps: number, hasReferral: boolean) => SDK.AmmoraLaunchFeeBreakdown",
+        "signatureSha256": "0095732141eae59feb2231d8e27d710b641fc9813463baa96732964a78237218"
+      },
+      "candidate": {
+        "workflow": "fee-reconciliation",
+        "member": "previewAmmoraLaunchFeeDistribution",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(totalFee: bigint, creatorShareOfNonProtocolBps: number, hasReferral: boolean) => SDK.AmmoraLaunchFeeBreakdown",
+        "signatureSha256": "0095732141eae59feb2231d8e27d710b641fc9813463baa96732964a78237218"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "fee-reconciliation",
+      "member": "previewAmmoraGraduatedFeeDistribution",
+      "baseline": {
+        "workflow": "fee-reconciliation",
+        "member": "previewAmmoraGraduatedFeeDistribution",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(totalFee: bigint, compoundingShareOfLpBps: number, hasReferral: boolean) => SDK.AmmoraGraduatedFeeBreakdown",
+        "signatureSha256": "e8f43051c529e923e9c4bcf8d898f977d3170db233dd10d2aac216c295d63dd4"
+      },
+      "candidate": {
+        "workflow": "fee-reconciliation",
+        "member": "previewAmmoraGraduatedFeeDistribution",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(totalFee: bigint, compoundingShareOfLpBps: number, hasReferral: boolean) => SDK.AmmoraGraduatedFeeBreakdown",
+        "signatureSha256": "e8f43051c529e923e9c4bcf8d898f977d3170db233dd10d2aac216c295d63dd4"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "fee-reconciliation",
+      "member": "verifyGiwaSepoliaAutoRouteFeeVaultAtBlock",
+      "baseline": {
+        "workflow": "fee-reconciliation",
+        "member": "verifyGiwaSepoliaAutoRouteFeeVaultAtBlock",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(client: import(\"<node_modules>/viem/_types/index\").PublicClient, blockNumber: bigint) => Promise<{ factory: \"0x35353a2Dab7426EcCAe6f5FB267702a542ab68fA\"; factoryRuntimeCodeHash: `0x${string}`; feeVault: `0x${string}`; runtimeCodeHash: `0x${string}`; factoryIsRegistrar: true; asOfBlock: bigint; }>",
+        "signatureSha256": "24ae887631bc16f2dd2ff07c2d1ed238ebe3b95f2205a3997f3afac23dc65e3b"
+      },
+      "candidate": {
+        "workflow": "fee-reconciliation",
+        "member": "verifyGiwaSepoliaAutoRouteFeeVaultAtBlock",
+        "runtime": "undefined",
+        "diagnostics": [
+          {
+            "code": 2339,
+            "message": "Property 'verifyGiwaSepoliaAutoRouteFeeVaultAtBlock' does not exist on type 'typeof import(\"<node_modules>/@ammora-protocol/sdk/dist/index\", { with: { \"resolution-mode\": \"import\" } })'."
+          }
+        ],
+        "signature": null,
+        "signatureSha256": null
+      },
+      "status": "BLOCK_CAPABILITY"
+    },
+    {
+      "workflow": "fee-reconciliation",
+      "member": "buildClaimFeeVaultFor",
+      "baseline": {
+        "workflow": "fee-reconciliation",
+        "member": "buildClaimFeeVaultFor",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(token: import(\"<node_modules>/viem/_types/index\").Address, beneficiary: import(\"<node_modules>/viem/_types/index\").Address, recipient: import(\"<node_modules>/viem/_types/index\").Address) => { data: `0x${string}`; }",
+        "signatureSha256": "e1e45f6c28d05db009fff558b6ebbb2f870049124d5028e3903ff61d5d12b720"
+      },
+      "candidate": {
+        "workflow": "fee-reconciliation",
+        "member": "buildClaimFeeVaultFor",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(token: import(\"<node_modules>/viem/_types/index\").Address, beneficiary: import(\"<node_modules>/viem/_types/index\").Address, recipient: import(\"<node_modules>/viem/_types/index\").Address) => { data: `0x${string}`; }",
+        "signatureSha256": "e1e45f6c28d05db009fff558b6ebbb2f870049124d5028e3903ff61d5d12b720"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "fee-reconciliation",
+      "member": "resolveAmmoraPortableFeeVaultClaimReceipt",
+      "baseline": {
+        "workflow": "fee-reconciliation",
+        "member": "resolveAmmoraPortableFeeVaultClaimReceipt",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(receipt: import(\"<node_modules>/viem/_types/index\").TransactionReceipt, plan: SDK.AmmoraPortableFeeVaultClaimPlan, transactionHash: import(\"<node_modules>/viem/_types/index\").Hex) => { kind: SDK.AmmoraPortableFeeVaultSource[\"kind\"]; source: import(\"<node_modules>/viem/_types/index\").Address; token: import(\"<node_modules>/viem/_types/index\").Address; decimals: number; amountRaw: bigint; coordinate: SDK.AmmoraPortableLogCoordinate; }",
+        "signatureSha256": "0f9db2d9c74b0dafc46e1aa5270fd4dcaa873b674d18d5fd70bf9a04cac73f1f"
+      },
+      "candidate": {
+        "workflow": "fee-reconciliation",
+        "member": "resolveAmmoraPortableFeeVaultClaimReceipt",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(receipt: import(\"<node_modules>/viem/_types/index\").TransactionReceipt, plan: SDK.AmmoraPortableFeeVaultClaimPlan, transactionHash: import(\"<node_modules>/viem/_types/index\").Hex) => { kind: SDK.AmmoraPortableFeeVaultSource[\"kind\"]; source: import(\"<node_modules>/viem/_types/index\").Address; token: import(\"<node_modules>/viem/_types/index\").Address; decimals: number; amountRaw: bigint; coordinate: SDK.AmmoraPortableLogCoordinate; }",
+        "signatureSha256": "0f9db2d9c74b0dafc46e1aa5270fd4dcaa873b674d18d5fd70bf9a04cac73f1f"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "lifecycle-planning",
+      "member": "AmmoraPortableLifecyclePlanner.planConfigRegistration",
+      "baseline": {
+        "workflow": "lifecycle-planning",
+        "member": "AmmoraPortableLifecyclePlanner.planConfigRegistration",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(parameters: { readonly account: import(\"<node_modules>/viem/_types/index\").Address; readonly configOwner: import(\"<node_modules>/viem/_types/index\").Address; readonly config: SDK.AmmoraV4Config; readonly segments: readonly SDK.AmmoraV4Segment[]; readonly gas: SDK.AmmoraPortableGasOptions; }) => Promise<{ status: \"READY\"; operation: \"REGISTER_CONFIG\"; expectedConfigId: bigint; simulatedConfigHash: `0x${string}`; baseDecimals: number; quoteDecimals: number; config: SDK.AmmoraV4Config; segments: SDK.AmmoraV4Segment[]; chainId: number; profileSlot: string; account: import(\"<node_modules>/viem/_types/index\").Address; asOfBlock: bigint; asOfBlockHash: import(\"<node_modules>/viem/_types/index\").Hex; transaction: SDK.AmmoraTransaction; estimatedGasUnits: bigint; maxFeePerGasNativeRaw: bigint; gasBudget: SDK.AmmoraPortableGasBudget; approvalRequirements: readonly SDK.AmmoraPortableApprovalRequirement[]; wrapPrerequisites: readonly []; }>",
+        "signatureSha256": "05639fb554e4809a1dbb9ab09140d57b733cd8a75a2525a40055dcc01c183b56"
+      },
+      "candidate": {
+        "workflow": "lifecycle-planning",
+        "member": "AmmoraPortableLifecyclePlanner.planConfigRegistration",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(parameters: { readonly account: import(\"<node_modules>/viem/_types/index\").Address; readonly configOwner: import(\"<node_modules>/viem/_types/index\").Address; readonly config: SDK.AmmoraV4Config; readonly segments: readonly SDK.AmmoraV4Segment[]; readonly gas: SDK.AmmoraPortableGasOptions; }) => Promise<{ status: \"READY\"; operation: \"REGISTER_CONFIG\"; expectedConfigId: bigint; simulatedConfigHash: `0x${string}`; baseDecimals: number; quoteDecimals: number; config: SDK.AmmoraV4Config; segments: SDK.AmmoraV4Segment[]; chainId: number; profileSlot: string; account: import(\"<node_modules>/viem/_types/index\").Address; asOfBlock: bigint; asOfBlockHash: import(\"<node_modules>/viem/_types/index\").Hex; transaction: SDK.AmmoraTransaction; estimatedGasUnits: bigint; maxFeePerGasNativeRaw: bigint; gasBudget: SDK.AmmoraPortableGasBudget; approvalRequirements: readonly SDK.AmmoraPortableApprovalRequirement[]; wrapPrerequisites: readonly []; }>",
+        "signatureSha256": "05639fb554e4809a1dbb9ab09140d57b733cd8a75a2525a40055dcc01c183b56"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "lifecycle-planning",
+      "member": "AmmoraPortableLifecyclePlanner.planAtomicFirstBuy",
+      "baseline": {
+        "workflow": "lifecycle-planning",
+        "member": "AmmoraPortableLifecyclePlanner.planAtomicFirstBuy",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(parameters: { readonly account: import(\"<node_modules>/viem/_types/index\").Address; readonly config: SDK.AmmoraV4Config; readonly segments: readonly SDK.AmmoraV4Segment[]; readonly launch: Omit<SDK.AmmoraV4RegisteredLaunch, \"callback\" | \"callbackData\">; readonly firstBuys: readonly SDK.AmmoraPortableFirstBuy[]; readonly deadline: bigint; readonly gas: SDK.AmmoraPortableGasOptions; readonly allowancePolicy?: \"prepare-approval\" | \"require-existing\"; }) => Promise<{ status: \"APPROVAL_REQUIRED\"; transactionKind: \"ERC20_APPROVAL\"; operation: \"ATOMIC_FIRST_BUY\"; replanAfterApproval: true; expectedConfigId: bigint; totalQuoteAmountRaw: bigint; chainId: number; profileSlot: string; account: import(\"<node_modules>/viem/_types/index\").Address; asOfBlock: bigint; asOfBlockHash: import(\"<node_modules>/viem/_types/index\").Hex; transaction: SDK.AmmoraTransaction; estimatedGasUnits: bigint; maxFeePerGasNativeRaw: bigint; gasBudget: SDK.AmmoraPortableGasBudget; approvalRequirements: readonly SDK.AmmoraPortableApprovalRequirement[]; wrapPrerequisites: readonly []; } | { status: \"READY\"; transactionKind: \"REGISTER_AND_BUY\"; operation: \"ATOMIC_FIRST_BUY\"; simulatedConfigId: bigint; predictedToken: `0x${string}`; predictedCurve: `0x${string}`; totalQuoteAmountRaw: bigint; baseDecimals: number; quoteDecimals: number; chainId: number; profileSlot: string; account: import(\"<node_modules>/viem/_types/index\").Address; asOfBlock: bigint; asOfBlockHash: import(\"<node_modules>/viem/_types/index\").Hex; transaction: SDK.AmmoraTransaction; estimatedGasUnits: bigint; maxFeePerGasNativeRaw: bigint; gasBudget: SDK.AmmoraPortableGasBudget; approvalRequirements: readonly SDK.AmmoraPortableApprovalRequirement[]; wrapPrerequisites: readonly []; }>",
+        "signatureSha256": "24e215820fccc209fc6cc28e9cbd6ccf9b29a4999797cc58d6997ea3af605019"
+      },
+      "candidate": {
+        "workflow": "lifecycle-planning",
+        "member": "AmmoraPortableLifecyclePlanner.planAtomicFirstBuy",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(parameters: { readonly account: import(\"<node_modules>/viem/_types/index\").Address; readonly config: SDK.AmmoraV4Config; readonly segments: readonly SDK.AmmoraV4Segment[]; readonly launch: Omit<SDK.AmmoraV4RegisteredLaunch, \"callback\" | \"callbackData\">; readonly firstBuys: readonly SDK.AmmoraPortableFirstBuy[]; readonly deadline: bigint; readonly gas: SDK.AmmoraPortableGasOptions; readonly allowancePolicy?: \"prepare-approval\" | \"require-existing\"; }) => Promise<{ status: \"APPROVAL_REQUIRED\"; transactionKind: \"ERC20_APPROVAL\"; operation: \"ATOMIC_FIRST_BUY\"; replanAfterApproval: true; expectedConfigId: bigint; totalQuoteAmountRaw: bigint; chainId: number; profileSlot: string; account: import(\"<node_modules>/viem/_types/index\").Address; asOfBlock: bigint; asOfBlockHash: import(\"<node_modules>/viem/_types/index\").Hex; transaction: SDK.AmmoraTransaction; estimatedGasUnits: bigint; maxFeePerGasNativeRaw: bigint; gasBudget: SDK.AmmoraPortableGasBudget; approvalRequirements: readonly SDK.AmmoraPortableApprovalRequirement[]; wrapPrerequisites: readonly []; } | { status: \"READY\"; transactionKind: \"REGISTER_AND_BUY\"; operation: \"ATOMIC_FIRST_BUY\"; simulatedConfigId: bigint; predictedToken: `0x${string}`; predictedCurve: `0x${string}`; totalQuoteAmountRaw: bigint; baseDecimals: number; quoteDecimals: number; chainId: number; profileSlot: string; account: import(\"<node_modules>/viem/_types/index\").Address; asOfBlock: bigint; asOfBlockHash: import(\"<node_modules>/viem/_types/index\").Hex; transaction: SDK.AmmoraTransaction; estimatedGasUnits: bigint; maxFeePerGasNativeRaw: bigint; gasBudget: SDK.AmmoraPortableGasBudget; approvalRequirements: readonly SDK.AmmoraPortableApprovalRequirement[]; wrapPrerequisites: readonly []; }>",
+        "signatureSha256": "24e215820fccc209fc6cc28e9cbd6ccf9b29a4999797cc58d6997ea3af605019"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "lifecycle-planning",
+      "member": "AmmoraPortableLifecyclePlanner.planExistingConfigAtomicFirstBuy",
+      "baseline": {
+        "workflow": "lifecycle-planning",
+        "member": "AmmoraPortableLifecyclePlanner.planExistingConfigAtomicFirstBuy",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(parameters: { readonly account: import(\"<node_modules>/viem/_types/index\").Address; readonly configId: bigint; readonly expectedConfigHash: import(\"<node_modules>/viem/_types/index\").Hex; readonly launch: Omit<SDK.AmmoraV4RegisteredLaunch, \"callback\" | \"callbackData\">; readonly firstBuys: readonly SDK.AmmoraPortableFirstBuy[]; readonly deadline: bigint; readonly gas: SDK.AmmoraPortableGasOptions; readonly allowancePolicy?: \"prepare-approval\" | \"require-existing\"; }) => Promise<{ status: \"APPROVAL_REQUIRED\"; transactionKind: \"ERC20_APPROVAL\"; operation: \"EXISTING_CONFIG_ATOMIC_FIRST_BUY\"; replanAfterApproval: true; configId: bigint; expectedConfigHash: `0x${string}`; totalQuoteAmountRaw: bigint; chainId: number; profileSlot: string; account: import(\"<node_modules>/viem/_types/index\").Address; asOfBlock: bigint; asOfBlockHash: import(\"<node_modules>/viem/_types/index\").Hex; transaction: SDK.AmmoraTransaction; estimatedGasUnits: bigint; maxFeePerGasNativeRaw: bigint; gasBudget: SDK.AmmoraPortableGasBudget; approvalRequirements: readonly SDK.AmmoraPortableApprovalRequirement[]; wrapPrerequisites: readonly []; } | { status: \"READY\"; transactionKind: \"CREATE_AND_BUY\"; operation: \"EXISTING_CONFIG_ATOMIC_FIRST_BUY\"; configId: bigint; expectedConfigHash: `0x${string}`; predictedToken: `0x${string}`; predictedCurve: `0x${string}`; totalQuoteAmountRaw: bigint; baseDecimals: number; quoteDecimals: number; chainId: number; profileSlot: string; account: import(\"<node_modules>/viem/_types/index\").Address; asOfBlock: bigint; asOfBlockHash: import(\"<node_modules>/viem/_types/index\").Hex; transaction: SDK.AmmoraTransaction; estimatedGasUnits: bigint; maxFeePerGasNativeRaw: bigint; gasBudget: SDK.AmmoraPortableGasBudget; approvalRequirements: readonly SDK.AmmoraPortableApprovalRequirement[]; wrapPrerequisites: readonly []; }>",
+        "signatureSha256": "9a541e4b42ded3c9cf86de243e0dbebf8e0819bb5ebbeb84b5475cacfbc7646e"
+      },
+      "candidate": {
+        "workflow": "lifecycle-planning",
+        "member": "AmmoraPortableLifecyclePlanner.planExistingConfigAtomicFirstBuy",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(parameters: { readonly account: import(\"<node_modules>/viem/_types/index\").Address; readonly configId: bigint; readonly expectedConfigHash: import(\"<node_modules>/viem/_types/index\").Hex; readonly launch: Omit<SDK.AmmoraV4RegisteredLaunch, \"callback\" | \"callbackData\">; readonly firstBuys: readonly SDK.AmmoraPortableFirstBuy[]; readonly deadline: bigint; readonly gas: SDK.AmmoraPortableGasOptions; readonly allowancePolicy?: \"prepare-approval\" | \"require-existing\"; }) => Promise<{ status: \"APPROVAL_REQUIRED\"; transactionKind: \"ERC20_APPROVAL\"; operation: \"EXISTING_CONFIG_ATOMIC_FIRST_BUY\"; replanAfterApproval: true; configId: bigint; expectedConfigHash: `0x${string}`; totalQuoteAmountRaw: bigint; chainId: number; profileSlot: string; account: import(\"<node_modules>/viem/_types/index\").Address; asOfBlock: bigint; asOfBlockHash: import(\"<node_modules>/viem/_types/index\").Hex; transaction: SDK.AmmoraTransaction; estimatedGasUnits: bigint; maxFeePerGasNativeRaw: bigint; gasBudget: SDK.AmmoraPortableGasBudget; approvalRequirements: readonly SDK.AmmoraPortableApprovalRequirement[]; wrapPrerequisites: readonly []; } | { status: \"READY\"; transactionKind: \"CREATE_AND_BUY\"; operation: \"EXISTING_CONFIG_ATOMIC_FIRST_BUY\"; configId: bigint; expectedConfigHash: `0x${string}`; predictedToken: `0x${string}`; predictedCurve: `0x${string}`; totalQuoteAmountRaw: bigint; baseDecimals: number; quoteDecimals: number; chainId: number; profileSlot: string; account: import(\"<node_modules>/viem/_types/index\").Address; asOfBlock: bigint; asOfBlockHash: import(\"<node_modules>/viem/_types/index\").Hex; transaction: SDK.AmmoraTransaction; estimatedGasUnits: bigint; maxFeePerGasNativeRaw: bigint; gasBudget: SDK.AmmoraPortableGasBudget; approvalRequirements: readonly SDK.AmmoraPortableApprovalRequirement[]; wrapPrerequisites: readonly []; }>",
+        "signatureSha256": "9a541e4b42ded3c9cf86de243e0dbebf8e0819bb5ebbeb84b5475cacfbc7646e"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "lifecycle-planning",
+      "member": "AmmoraPortableLifecyclePlanner.planMigration",
+      "baseline": {
+        "workflow": "lifecycle-planning",
+        "member": "AmmoraPortableLifecyclePlanner.planMigration",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(parameters: { readonly curve: import(\"<node_modules>/viem/_types/index\").Address; readonly account: import(\"<node_modules>/viem/_types/index\").Address; readonly gas: SDK.AmmoraPortableGasOptions; }) => Promise<{ status: \"READY\"; operation: \"MIGRATE\"; curve: `0x${string}`; predictedPool: `0x${string}`; chainId: number; profileSlot: string; account: import(\"<node_modules>/viem/_types/index\").Address; asOfBlock: bigint; asOfBlockHash: import(\"<node_modules>/viem/_types/index\").Hex; transaction: SDK.AmmoraTransaction; estimatedGasUnits: bigint; maxFeePerGasNativeRaw: bigint; gasBudget: SDK.AmmoraPortableGasBudget; approvalRequirements: readonly SDK.AmmoraPortableApprovalRequirement[]; wrapPrerequisites: readonly []; }>",
+        "signatureSha256": "ad6988864f6cd5c37f0f0db04bc988bc6795da71f8dda10cbbb6c4410c02e4a1"
+      },
+      "candidate": {
+        "workflow": "lifecycle-planning",
+        "member": "AmmoraPortableLifecyclePlanner.planMigration",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(parameters: { readonly curve: import(\"<node_modules>/viem/_types/index\").Address; readonly account: import(\"<node_modules>/viem/_types/index\").Address; readonly gas: SDK.AmmoraPortableGasOptions; }) => Promise<{ status: \"READY\"; operation: \"MIGRATE\"; curve: `0x${string}`; predictedPool: `0x${string}`; chainId: number; profileSlot: string; account: import(\"<node_modules>/viem/_types/index\").Address; asOfBlock: bigint; asOfBlockHash: import(\"<node_modules>/viem/_types/index\").Hex; transaction: SDK.AmmoraTransaction; estimatedGasUnits: bigint; maxFeePerGasNativeRaw: bigint; gasBudget: SDK.AmmoraPortableGasBudget; approvalRequirements: readonly SDK.AmmoraPortableApprovalRequirement[]; wrapPrerequisites: readonly []; }>",
+        "signatureSha256": "ad6988864f6cd5c37f0f0db04bc988bc6795da71f8dda10cbbb6c4410c02e4a1"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "lifecycle-planning",
+      "member": "AmmoraPortableLifecyclePlanner.discoverGraduatedPool",
+      "baseline": {
+        "workflow": "lifecycle-planning",
+        "member": "AmmoraPortableLifecyclePlanner.discoverGraduatedPool",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(curve: import(\"<node_modules>/viem/_types/index\").Address) => Promise<SDK.AmmoraPortableGraduatedPool>",
+        "signatureSha256": "5ff5b21cb3bdaf04f25867cce41b3877e8250fec061bc2075962c9e6e6b7c6b0"
+      },
+      "candidate": {
+        "workflow": "lifecycle-planning",
+        "member": "AmmoraPortableLifecyclePlanner.discoverGraduatedPool",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(curve: import(\"<node_modules>/viem/_types/index\").Address) => Promise<SDK.AmmoraPortableGraduatedPool>",
+        "signatureSha256": "5ff5b21cb3bdaf04f25867cce41b3877e8250fec061bc2075962c9e6e6b7c6b0"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "lifecycle-planning",
+      "member": "AmmoraPortableLifecyclePlanner.planFeeVaultClaim",
+      "baseline": {
+        "workflow": "lifecycle-planning",
+        "member": "AmmoraPortableLifecyclePlanner.planFeeVaultClaim",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(parameters: { readonly source: SDK.AmmoraPortableFeeVaultSource; readonly account: import(\"<node_modules>/viem/_types/index\").Address; readonly beneficiary: import(\"<node_modules>/viem/_types/index\").Address; readonly token: import(\"<node_modules>/viem/_types/index\").Address; readonly minimumAmountRaw: bigint; readonly gas: SDK.AmmoraPortableGasOptions; }) => Promise<SDK.AmmoraPortableFeeVaultClaimPlan>",
+        "signatureSha256": "2b342b89e6d1da998f677afe9c08f6d14daba67fb798dbca6ef40899502274e3"
+      },
+      "candidate": {
+        "workflow": "lifecycle-planning",
+        "member": "AmmoraPortableLifecyclePlanner.planFeeVaultClaim",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(parameters: { readonly source: SDK.AmmoraPortableFeeVaultSource; readonly account: import(\"<node_modules>/viem/_types/index\").Address; readonly beneficiary: import(\"<node_modules>/viem/_types/index\").Address; readonly token: import(\"<node_modules>/viem/_types/index\").Address; readonly minimumAmountRaw: bigint; readonly gas: SDK.AmmoraPortableGasOptions; }) => Promise<SDK.AmmoraPortableFeeVaultClaimPlan>",
+        "signatureSha256": "2b342b89e6d1da998f677afe9c08f6d14daba67fb798dbca6ef40899502274e3"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "discovery-and-indexing",
+      "member": "AmmoraDataApiClient.getChains",
+      "baseline": {
+        "workflow": "discovery-and-indexing",
+        "member": "AmmoraDataApiClient.getChains",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(signal?: AbortSignal) => Promise<SDK.AmmoraChainRegistryEntry[]>",
+        "signatureSha256": "5a74286b6a7f2711da982f3ab4b6a05e15e388006930c4329e32bba2861bbf8e"
+      },
+      "candidate": {
+        "workflow": "discovery-and-indexing",
+        "member": "AmmoraDataApiClient.getChains",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(signal?: AbortSignal) => Promise<SDK.AmmoraChainRegistryEntry[]>",
+        "signatureSha256": "5a74286b6a7f2711da982f3ab4b6a05e15e388006930c4329e32bba2861bbf8e"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "discovery-and-indexing",
+      "member": "AmmoraDataApiClient.getIndexerStatus",
+      "baseline": {
+        "workflow": "discovery-and-indexing",
+        "member": "AmmoraDataApiClient.getIndexerStatus",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(signal?: AbortSignal) => Promise<SDK.AmmoraIndexerStatus>",
+        "signatureSha256": "697bcc58c38dd7bba96030b5fd514a4f416006f0b319173859bf4ea77e247876"
+      },
+      "candidate": {
+        "workflow": "discovery-and-indexing",
+        "member": "AmmoraDataApiClient.getIndexerStatus",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(signal?: AbortSignal) => Promise<SDK.AmmoraIndexerStatus>",
+        "signatureSha256": "697bcc58c38dd7bba96030b5fd514a4f416006f0b319173859bf4ea77e247876"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "discovery-and-indexing",
+      "member": "AmmoraDataApiClient.getAmmV4Configs",
+      "baseline": {
+        "workflow": "discovery-and-indexing",
+        "member": "AmmoraDataApiClient.getAmmV4Configs",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(input?: { chainId?: bigint | string; registry?: import(\"<node_modules>/viem/_types/index\").Address; enabled?: boolean; cursor?: bigint | string; signal?: AbortSignal; }) => Promise<SDK.AmmoraApiPage<SDK.AmmoraV4IndexedConfig>>",
+        "signatureSha256": "eaed28c3abbc0aee751b33b753bbf70ba33d19a8b4676e297f461096f9041863"
+      },
+      "candidate": {
+        "workflow": "discovery-and-indexing",
+        "member": "AmmoraDataApiClient.getAmmV4Configs",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(input?: { chainId?: bigint | string; registry?: import(\"<node_modules>/viem/_types/index\").Address; enabled?: boolean; cursor?: bigint | string; signal?: AbortSignal; }) => Promise<SDK.AmmoraApiPage<SDK.AmmoraV4IndexedConfig>>",
+        "signatureSha256": "eaed28c3abbc0aee751b33b753bbf70ba33d19a8b4676e297f461096f9041863"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "discovery-and-indexing",
+      "member": "AmmoraDataApiClient.getTokenHolders",
+      "baseline": {
+        "workflow": "discovery-and-indexing",
+        "member": "AmmoraDataApiClient.getTokenHolders",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(input: { chainId: bigint | string; tokenAddress: import(\"<node_modules>/viem/_types/index\").Address; signal?: AbortSignal; }) => Promise<SDK.AmmoraTokenHoldersSummary>",
+        "signatureSha256": "221cfa599f68d43c6caa656f80dea98bcbf36a1b67f454756c0f13b35b7a2ad0"
+      },
+      "candidate": {
+        "workflow": "discovery-and-indexing",
+        "member": "AmmoraDataApiClient.getTokenHolders",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(input: { chainId: bigint | string; tokenAddress: import(\"<node_modules>/viem/_types/index\").Address; signal?: AbortSignal; }) => Promise<SDK.AmmoraTokenHoldersSummary>",
+        "signatureSha256": "221cfa599f68d43c6caa656f80dea98bcbf36a1b67f454756c0f13b35b7a2ad0"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "discovery-and-indexing",
+      "member": "AmmoraDataApiClient.getLaunchLedger",
+      "baseline": {
+        "workflow": "discovery-and-indexing",
+        "member": "AmmoraDataApiClient.getLaunchLedger",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(input: { chainId: bigint | string; wallet: import(\"<node_modules>/viem/_types/index\").Address; status?: \"open\" | \"closed\"; signal?: AbortSignal; }) => Promise<SDK.AmmoraLaunchLedger>",
+        "signatureSha256": "471145a3ddaf758d6c18de8fb3a66956cdba9b496f71d3ca1e92fd5a019afa56"
+      },
+      "candidate": {
+        "workflow": "discovery-and-indexing",
+        "member": "AmmoraDataApiClient.getLaunchLedger",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(input: { chainId: bigint | string; wallet: import(\"<node_modules>/viem/_types/index\").Address; status?: \"open\" | \"closed\"; signal?: AbortSignal; }) => Promise<SDK.AmmoraLaunchLedger>",
+        "signatureSha256": "471145a3ddaf758d6c18de8fb3a66956cdba9b496f71d3ca1e92fd5a019afa56"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    },
+    {
+      "workflow": "discovery-and-indexing",
+      "member": "AmmoraDataApiClient.getLaunchWalletTrades",
+      "baseline": {
+        "workflow": "discovery-and-indexing",
+        "member": "AmmoraDataApiClient.getLaunchWalletTrades",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(input: { chainId: bigint | string; wallet: import(\"<node_modules>/viem/_types/index\").Address; cursor?: string; limit?: number; side?: \"buy\" | \"sell\"; signal?: AbortSignal; }) => Promise<SDK.AmmoraLaunchWalletTrades>",
+        "signatureSha256": "16aa45506a1ce86d70a855ce8c01d514b083b876189b2d1370025d1768a2817a"
+      },
+      "candidate": {
+        "workflow": "discovery-and-indexing",
+        "member": "AmmoraDataApiClient.getLaunchWalletTrades",
+        "runtime": "function",
+        "diagnostics": [],
+        "signature": "(input: { chainId: bigint | string; wallet: import(\"<node_modules>/viem/_types/index\").Address; cursor?: string; limit?: number; side?: \"buy\" | \"sell\"; signal?: AbortSignal; }) => Promise<SDK.AmmoraLaunchWalletTrades>",
+        "signatureSha256": "16aa45506a1ce86d70a855ce8c01d514b083b876189b2d1370025d1768a2817a"
+      },
+      "status": "PRESENT_CHECKED_SCOPE"
+    }
+  ],
+  "namespaces": {
+    "index": {
+      "baselineExports": 1588,
+      "candidateExports": 1586,
+      "removed": [
+        "ammoraV4TerminalRecoveryAbi",
+        "simulateAmmoraV4TerminalRecoveryAtBlock",
+        "verifyGiwaSepoliaAutoRouteFeeVaultAtBlock"
+      ],
+      "added": [
+        "ammoraRouteQuoteComparison"
+      ],
+      "typeChanged": []
+    },
+    "integrate": {
+      "baselineExports": 2,
+      "candidateExports": 2,
+      "removed": [],
+      "added": [],
+      "typeChanged": []
+    },
+    "partner": {
+      "baselineExports": 166,
+      "candidateExports": 166,
+      "removed": [],
+      "added": [],
+      "typeChanged": []
+    }
+  },
+  "decision": "BLOCK_UPGRADE",
+  "sourceRevision": "f3867bb41b34515b4b816641e19a657303497345",
+  "artifacts": {
+    "043": {
+      "lockSha256": "211ed3dac5d8c6cff1ac53b6c49d3414cda5013bb75035576d4d76f1b510a989",
+      "installedSha256": "5184d441e99e4af0eb75fd51b6574c2ac75e87680424db040bc668ed027bdfc3"
+    },
+    "044": {
+      "lockSha256": "f36d702e731904812c873fc77aaad25674dc5cc36b5d95ca53d7cc016191dca7",
+      "installedSha256": "d00646afc6f3db9f5d656d60d1d8eec1295a958a9a7fbe074df19c550419501e"
+    }
+  }
+}

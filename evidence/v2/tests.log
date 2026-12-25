@@ -1,0 +1,24 @@
+✔ real v1 report verifies exact 19 manifested files (26.627452ms)
+✔ canonical facts ignore object key ordering (0.221878ms)
+✔ elapsed duration changes manifest but not checked semantic facts (62.905948ms)
+✔ changed log without new digest is rejected (8.354217ms)
+✔ extra unlisted item is rejected (8.542274ms)
+✔ deleted evidence is rejected (13.507713ms)
+✔ manifest traversal is rejected before resolving file (9.298392ms)
+✔ duplicate manifest path is refused (7.589206ms)
+✔ symlink evidence is refused (8.379464ms)
+✔ rehashed green verdict still refuses reference report (14.512878ms)
+✔ rehashed false test counters are refused (19.455233ms)
+✔ rehashed artifact witness mismatch is refused (15.070322ms)
+✔ rehashed incomplete stage refuses report (16.533154ms)
+✔ rehashed nested gate manifest cannot hide a changed reviewed diagnostic (18.384971ms)
+✔ rehashed replay row deletion fails despite equal artifact manifest (19.22346ms)
+✔ unverified content cannot enter report comparison (0.237391ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 349.774043

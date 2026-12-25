@@ -1,0 +1,11 @@
+src/launch/curve-plan.ts(29,61): error TS2339: Property 'inspectExactInputAtBlock' does not exist on type 'AmmoraV4LaunchCurveClient'.
+src/launch/curve-quote.ts(9,40): error TS2344: Type '"inspectExactInputAtBlock" | "core" | "getStateAtBlock"' does not satisfy the constraint 'keyof AmmoraV4LaunchCurveClient'.
+  Type '"inspectExactInputAtBlock"' is not assignable to type 'keyof AmmoraV4LaunchCurveClient'.
+src/launch/curve-quote.ts(22,10): error TS18046: 'sdk.inspectExactInputAtBlock' is of type 'unknown'.
+src/launch/quote-curve.ts(48,39): error TS2345: Argument of type 'AmmoraV4LaunchCurveClient' is not assignable to parameter of type 'Pick<AmmoraV4LaunchCurveClient, "inspectExactInputAtBlock" | "core" | "getStateAtBlock">'.
+  Property 'inspectExactInputAtBlock' is missing in type 'AmmoraV4LaunchCurveClient' but required in type 'Pick<AmmoraV4LaunchCurveClient, "inspectExactInputAtBlock" | "core" | "getStateAtBlock">'.
+src/launch/terminal-recovery.ts(2,35): error TS2305: Module '"@ammora-protocol/sdk"' has no exported member 'simulateAmmoraV4TerminalRecoveryAtBlock'.
+src/launch/verified-fee-vault.ts(3,39): error TS2305: Module '"@ammora-protocol/sdk"' has no exported member 'verifyGiwaSepoliaAutoRouteFeeVaultAtBlock'.
+src/quickstart/safe-swap.ts(58,61): error TS2339: Property 'inspectExactInputAtBlock' does not exist on type 'AmmoraV4LaunchCurveClient'.
+tests/launchpad.test.ts(56,25): error TS2345: Argument of type 'AmmoraV4LaunchCurveClient' is not assignable to parameter of type 'Pick<AmmoraV4LaunchCurveClient, "inspectExactInputAtBlock" | "core" | "getStateAtBlock">'.
+  Property 'inspectExactInputAtBlock' is missing in type 'AmmoraV4LaunchCurveClient' but required in type 'Pick<AmmoraV4LaunchCurveClient, "inspectExactInputAtBlock" | "core" | "getStateAtBlock">'.

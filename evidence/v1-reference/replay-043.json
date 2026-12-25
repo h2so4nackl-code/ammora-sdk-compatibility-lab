@@ -1,0 +1,903 @@
+{
+  "schemaVersion": 2,
+  "sdk": "0.4.3",
+  "chainId": 91342,
+  "registry": "0x6d043014972b87406C4757a5f2d655A24e0b0aF9",
+  "slot": "v4-auto-route-20260917",
+  "blockNumber": "44825043",
+  "blockHash": "0x694ecd5451b7ff8245c5e5f49211052324063797da0f22e6e333bcf51c68bbc8",
+  "nextConfigId": "222",
+  "testedIds": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16"
+  ],
+  "snapshotSha256": "91832cca13266709595e9628a1fd89205f98f341bb62d0a0cf966e7ac151359c",
+  "scope": "Offline replay of captured public RPC records; digest is integrity not independent authenticity. No RPC, signature or transaction.",
+  "rows": [
+    {
+      "id": "1",
+      "hash": "0x48b5150b6e253a8cf40d3f4dcc0549b93c6c8f0d7d3d43ac17bdd8ab00f47826",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": true,
+      "zeroPartnerRecipient": false,
+      "sample": "template-derived",
+      "saleRaw": "750000000000000000000000",
+      "quoteThresholdRaw": "1000000000000000000000000",
+      "classification": "BOTH_REJECT",
+      "original": {
+        "status": "reject",
+        "reason": "Ammora V4 fee, recipient, vesting, or migration policy is invalid"
+      },
+      "candidate": {
+        "status": "reject",
+        "reason": "curve reserves, thresholds, and vesting exceed the configured supply or quote capacity"
+      },
+      "equalAcceptedPlan": null,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "1",
+      "hash": "0x48b5150b6e253a8cf40d3f4dcc0549b93c6c8f0d7d3d43ac17bdd8ab00f47826",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": true,
+      "zeroPartnerRecipient": false,
+      "sample": "half-sale",
+      "saleRaw": "375000000000000000000000",
+      "quoteThresholdRaw": "1000000000000000000000000",
+      "classification": "BOTH_REJECT",
+      "original": {
+        "status": "reject",
+        "reason": "Ammora V4 fee, recipient, vesting, or migration policy is invalid"
+      },
+      "candidate": {
+        "status": "reject",
+        "reason": "curve reserves, thresholds, and vesting exceed the configured supply or quote capacity"
+      },
+      "equalAcceptedPlan": null,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "1",
+      "hash": "0x48b5150b6e253a8cf40d3f4dcc0549b93c6c8f0d7d3d43ac17bdd8ab00f47826",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": true,
+      "zeroPartnerRecipient": false,
+      "sample": "half-threshold",
+      "saleRaw": "750000000000000000000000",
+      "quoteThresholdRaw": "500000000000000000000000",
+      "classification": "BOTH_REJECT",
+      "original": {
+        "status": "reject",
+        "reason": "initial price is too high for the requested supply/threshold"
+      },
+      "candidate": {
+        "status": "reject",
+        "reason": "initial price is too high for the requested supply/threshold"
+      },
+      "equalAcceptedPlan": null,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "1",
+      "hash": "0x48b5150b6e253a8cf40d3f4dcc0549b93c6c8f0d7d3d43ac17bdd8ab00f47826",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": true,
+      "zeroPartnerRecipient": false,
+      "sample": "double-threshold",
+      "saleRaw": "750000000000000000000000",
+      "quoteThresholdRaw": "2000000000000000000000000",
+      "classification": "BOTH_REJECT",
+      "original": {
+        "status": "reject",
+        "reason": "Ammora V4 fee, recipient, vesting, or migration policy is invalid"
+      },
+      "candidate": {
+        "status": "reject",
+        "reason": "curve reserves, thresholds, and vesting exceed the configured supply or quote capacity"
+      },
+      "equalAcceptedPlan": null,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "2",
+      "hash": "0x48b5150b6e253a8cf40d3f4dcc0549b93c6c8f0d7d3d43ac17bdd8ab00f47826",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": true,
+      "zeroPartnerRecipient": false,
+      "sample": "template-derived",
+      "saleRaw": "750000000000000000000000",
+      "quoteThresholdRaw": "1000000000000000000000000",
+      "classification": "BOTH_REJECT",
+      "original": {
+        "status": "reject",
+        "reason": "Ammora V4 fee, recipient, vesting, or migration policy is invalid"
+      },
+      "candidate": {
+        "status": "reject",
+        "reason": "curve reserves, thresholds, and vesting exceed the configured supply or quote capacity"
+      },
+      "equalAcceptedPlan": null,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "2",
+      "hash": "0x48b5150b6e253a8cf40d3f4dcc0549b93c6c8f0d7d3d43ac17bdd8ab00f47826",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": true,
+      "zeroPartnerRecipient": false,
+      "sample": "half-sale",
+      "saleRaw": "375000000000000000000000",
+      "quoteThresholdRaw": "1000000000000000000000000",
+      "classification": "BOTH_REJECT",
+      "original": {
+        "status": "reject",
+        "reason": "Ammora V4 fee, recipient, vesting, or migration policy is invalid"
+      },
+      "candidate": {
+        "status": "reject",
+        "reason": "curve reserves, thresholds, and vesting exceed the configured supply or quote capacity"
+      },
+      "equalAcceptedPlan": null,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "2",
+      "hash": "0x48b5150b6e253a8cf40d3f4dcc0549b93c6c8f0d7d3d43ac17bdd8ab00f47826",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": true,
+      "zeroPartnerRecipient": false,
+      "sample": "half-threshold",
+      "saleRaw": "750000000000000000000000",
+      "quoteThresholdRaw": "500000000000000000000000",
+      "classification": "BOTH_REJECT",
+      "original": {
+        "status": "reject",
+        "reason": "initial price is too high for the requested supply/threshold"
+      },
+      "candidate": {
+        "status": "reject",
+        "reason": "initial price is too high for the requested supply/threshold"
+      },
+      "equalAcceptedPlan": null,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "2",
+      "hash": "0x48b5150b6e253a8cf40d3f4dcc0549b93c6c8f0d7d3d43ac17bdd8ab00f47826",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": true,
+      "zeroPartnerRecipient": false,
+      "sample": "double-threshold",
+      "saleRaw": "750000000000000000000000",
+      "quoteThresholdRaw": "2000000000000000000000000",
+      "classification": "BOTH_REJECT",
+      "original": {
+        "status": "reject",
+        "reason": "Ammora V4 fee, recipient, vesting, or migration policy is invalid"
+      },
+      "candidate": {
+        "status": "reject",
+        "reason": "curve reserves, thresholds, and vesting exceed the configured supply or quote capacity"
+      },
+      "equalAcceptedPlan": null,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "3",
+      "hash": "0x48b5150b6e253a8cf40d3f4dcc0549b93c6c8f0d7d3d43ac17bdd8ab00f47826",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": true,
+      "zeroPartnerRecipient": false,
+      "sample": "template-derived",
+      "saleRaw": "750000000000000000000000",
+      "quoteThresholdRaw": "1000000000000000000000000",
+      "classification": "BOTH_REJECT",
+      "original": {
+        "status": "reject",
+        "reason": "Ammora V4 fee, recipient, vesting, or migration policy is invalid"
+      },
+      "candidate": {
+        "status": "reject",
+        "reason": "curve reserves, thresholds, and vesting exceed the configured supply or quote capacity"
+      },
+      "equalAcceptedPlan": null,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "3",
+      "hash": "0x48b5150b6e253a8cf40d3f4dcc0549b93c6c8f0d7d3d43ac17bdd8ab00f47826",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": true,
+      "zeroPartnerRecipient": false,
+      "sample": "half-sale",
+      "saleRaw": "375000000000000000000000",
+      "quoteThresholdRaw": "1000000000000000000000000",
+      "classification": "BOTH_REJECT",
+      "original": {
+        "status": "reject",
+        "reason": "Ammora V4 fee, recipient, vesting, or migration policy is invalid"
+      },
+      "candidate": {
+        "status": "reject",
+        "reason": "curve reserves, thresholds, and vesting exceed the configured supply or quote capacity"
+      },
+      "equalAcceptedPlan": null,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "3",
+      "hash": "0x48b5150b6e253a8cf40d3f4dcc0549b93c6c8f0d7d3d43ac17bdd8ab00f47826",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": true,
+      "zeroPartnerRecipient": false,
+      "sample": "half-threshold",
+      "saleRaw": "750000000000000000000000",
+      "quoteThresholdRaw": "500000000000000000000000",
+      "classification": "BOTH_REJECT",
+      "original": {
+        "status": "reject",
+        "reason": "initial price is too high for the requested supply/threshold"
+      },
+      "candidate": {
+        "status": "reject",
+        "reason": "initial price is too high for the requested supply/threshold"
+      },
+      "equalAcceptedPlan": null,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "3",
+      "hash": "0x48b5150b6e253a8cf40d3f4dcc0549b93c6c8f0d7d3d43ac17bdd8ab00f47826",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": true,
+      "zeroPartnerRecipient": false,
+      "sample": "double-threshold",
+      "saleRaw": "750000000000000000000000",
+      "quoteThresholdRaw": "2000000000000000000000000",
+      "classification": "BOTH_REJECT",
+      "original": {
+        "status": "reject",
+        "reason": "Ammora V4 fee, recipient, vesting, or migration policy is invalid"
+      },
+      "candidate": {
+        "status": "reject",
+        "reason": "curve reserves, thresholds, and vesting exceed the configured supply or quote capacity"
+      },
+      "equalAcceptedPlan": null,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "4",
+      "hash": "0xec0f91c5bf2943454abdc139170e5ea204a38fc1e102541a6a27224ec881a293",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": true,
+      "zeroPartnerRecipient": false,
+      "sample": "template-derived",
+      "saleRaw": "2000000000000000",
+      "quoteThresholdRaw": "500000000000000",
+      "classification": "BOTH_REJECT",
+      "original": {
+        "status": "reject",
+        "reason": "initial price is too high for the requested supply/threshold"
+      },
+      "candidate": {
+        "status": "reject",
+        "reason": "initial price is too high for the requested supply/threshold"
+      },
+      "equalAcceptedPlan": null,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "4",
+      "hash": "0xec0f91c5bf2943454abdc139170e5ea204a38fc1e102541a6a27224ec881a293",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": true,
+      "zeroPartnerRecipient": false,
+      "sample": "half-sale",
+      "saleRaw": "1000000000000000",
+      "quoteThresholdRaw": "500000000000000",
+      "classification": "BOTH_REJECT",
+      "original": {
+        "status": "reject",
+        "reason": "initial price is too high for the requested supply/threshold"
+      },
+      "candidate": {
+        "status": "reject",
+        "reason": "initial price is too high for the requested supply/threshold"
+      },
+      "equalAcceptedPlan": null,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "4",
+      "hash": "0xec0f91c5bf2943454abdc139170e5ea204a38fc1e102541a6a27224ec881a293",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": true,
+      "zeroPartnerRecipient": false,
+      "sample": "half-threshold",
+      "saleRaw": "2000000000000000",
+      "quoteThresholdRaw": "250000000000000",
+      "classification": "BOTH_REJECT",
+      "original": {
+        "status": "reject",
+        "reason": "initial price is too high for the requested supply/threshold"
+      },
+      "candidate": {
+        "status": "reject",
+        "reason": "initial price is too high for the requested supply/threshold"
+      },
+      "equalAcceptedPlan": null,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "4",
+      "hash": "0xec0f91c5bf2943454abdc139170e5ea204a38fc1e102541a6a27224ec881a293",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": true,
+      "zeroPartnerRecipient": false,
+      "sample": "double-threshold",
+      "saleRaw": "2000000000000000",
+      "quoteThresholdRaw": "1000000000000000",
+      "classification": "BOTH_REJECT",
+      "original": {
+        "status": "reject",
+        "reason": "initial price is too high for the requested supply/threshold"
+      },
+      "candidate": {
+        "status": "reject",
+        "reason": "initial price is too high for the requested supply/threshold"
+      },
+      "equalAcceptedPlan": null,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "5",
+      "hash": "0xbb1e06d720c823de8dbcf9528b20301d961cda3d19a5df821721cb8879d778ef",
+      "enabled": true,
+      "mode": 1,
+      "zeroLeftoverReceiver": true,
+      "zeroPartnerRecipient": false,
+      "classification": "UNSUPPORTED_MODE"
+    },
+    {
+      "id": "6",
+      "hash": "0x6048908774397e0691bb0e19f72dabb790eb0d892d6081d3622b39e7f738e667",
+      "enabled": false,
+      "mode": 0,
+      "zeroLeftoverReceiver": false,
+      "zeroPartnerRecipient": false,
+      "classification": "DISABLED"
+    },
+    {
+      "id": "7",
+      "hash": "0xc817ec25cd0c5646a3835fdb4781a5f6475158ba4b21e57afdc1a39382edba49",
+      "enabled": false,
+      "mode": 0,
+      "zeroLeftoverReceiver": false,
+      "zeroPartnerRecipient": false,
+      "classification": "DISABLED"
+    },
+    {
+      "id": "8",
+      "hash": "0x3fd8f3b5e00ee7614320a3ef16e1d1f4645d200ba3e3e374abfea183d2de3fce",
+      "enabled": false,
+      "mode": 0,
+      "zeroLeftoverReceiver": false,
+      "zeroPartnerRecipient": false,
+      "classification": "DISABLED"
+    },
+    {
+      "id": "9",
+      "hash": "0x569eb66eec935a8b68003d533230859d24e4116bce83ea27e5108be7b4eeb445",
+      "enabled": false,
+      "mode": 0,
+      "zeroLeftoverReceiver": false,
+      "zeroPartnerRecipient": false,
+      "classification": "DISABLED"
+    },
+    {
+      "id": "10",
+      "hash": "0xec0f91c5bf2943454abdc139170e5ea204a38fc1e102541a6a27224ec881a293",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": true,
+      "zeroPartnerRecipient": false,
+      "sample": "template-derived",
+      "saleRaw": "2000000000000000",
+      "quoteThresholdRaw": "500000000000000",
+      "classification": "BOTH_REJECT",
+      "original": {
+        "status": "reject",
+        "reason": "initial price is too high for the requested supply/threshold"
+      },
+      "candidate": {
+        "status": "reject",
+        "reason": "initial price is too high for the requested supply/threshold"
+      },
+      "equalAcceptedPlan": null,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "10",
+      "hash": "0xec0f91c5bf2943454abdc139170e5ea204a38fc1e102541a6a27224ec881a293",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": true,
+      "zeroPartnerRecipient": false,
+      "sample": "half-sale",
+      "saleRaw": "1000000000000000",
+      "quoteThresholdRaw": "500000000000000",
+      "classification": "BOTH_REJECT",
+      "original": {
+        "status": "reject",
+        "reason": "initial price is too high for the requested supply/threshold"
+      },
+      "candidate": {
+        "status": "reject",
+        "reason": "initial price is too high for the requested supply/threshold"
+      },
+      "equalAcceptedPlan": null,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "10",
+      "hash": "0xec0f91c5bf2943454abdc139170e5ea204a38fc1e102541a6a27224ec881a293",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": true,
+      "zeroPartnerRecipient": false,
+      "sample": "half-threshold",
+      "saleRaw": "2000000000000000",
+      "quoteThresholdRaw": "250000000000000",
+      "classification": "BOTH_REJECT",
+      "original": {
+        "status": "reject",
+        "reason": "initial price is too high for the requested supply/threshold"
+      },
+      "candidate": {
+        "status": "reject",
+        "reason": "initial price is too high for the requested supply/threshold"
+      },
+      "equalAcceptedPlan": null,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "10",
+      "hash": "0xec0f91c5bf2943454abdc139170e5ea204a38fc1e102541a6a27224ec881a293",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": true,
+      "zeroPartnerRecipient": false,
+      "sample": "double-threshold",
+      "saleRaw": "2000000000000000",
+      "quoteThresholdRaw": "1000000000000000",
+      "classification": "BOTH_REJECT",
+      "original": {
+        "status": "reject",
+        "reason": "initial price is too high for the requested supply/threshold"
+      },
+      "candidate": {
+        "status": "reject",
+        "reason": "initial price is too high for the requested supply/threshold"
+      },
+      "equalAcceptedPlan": null,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "11",
+      "hash": "0xbb1e06d720c823de8dbcf9528b20301d961cda3d19a5df821721cb8879d778ef",
+      "enabled": true,
+      "mode": 1,
+      "zeroLeftoverReceiver": true,
+      "zeroPartnerRecipient": false,
+      "classification": "UNSUPPORTED_MODE"
+    },
+    {
+      "id": "12",
+      "hash": "0xc2f40255ee580e5867d103bbbfa52b13d40b97bdf7bbf55c3f37530bc3ed308b",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": false,
+      "zeroPartnerRecipient": false,
+      "sample": "template-derived",
+      "saleRaw": "100000000000000",
+      "quoteThresholdRaw": "10000000000000",
+      "classification": "UNCHANGED_PASS",
+      "original": {
+        "status": "pass",
+        "reviewHash": "0xf05ee1dd87dbc47b6ae4865d334d3f2321a73c6ff0ae5d765872acc13dc2e782"
+      },
+      "candidate": {
+        "status": "pass",
+        "reviewHash": "0xf05ee1dd87dbc47b6ae4865d334d3f2321a73c6ff0ae5d765872acc13dc2e782",
+        "baseThreshold": "12500000000247"
+      },
+      "equalAcceptedPlan": true,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "12",
+      "hash": "0xc2f40255ee580e5867d103bbbfa52b13d40b97bdf7bbf55c3f37530bc3ed308b",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": false,
+      "zeroPartnerRecipient": false,
+      "sample": "half-sale",
+      "saleRaw": "50000000000000",
+      "quoteThresholdRaw": "10000000000000",
+      "classification": "UNCHANGED_PASS",
+      "original": {
+        "status": "pass",
+        "reviewHash": "0xd55fd34f8587a44f0cb1623683e8f470c763ce0b4c311f2255c18d3a96c89b17"
+      },
+      "candidate": {
+        "status": "pass",
+        "reviewHash": "0xd55fd34f8587a44f0cb1623683e8f470c763ce0b4c311f2255c18d3a96c89b17",
+        "baseThreshold": "2777777777827"
+      },
+      "equalAcceptedPlan": true,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "12",
+      "hash": "0xc2f40255ee580e5867d103bbbfa52b13d40b97bdf7bbf55c3f37530bc3ed308b",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": false,
+      "zeroPartnerRecipient": false,
+      "sample": "half-threshold",
+      "saleRaw": "100000000000000",
+      "quoteThresholdRaw": "5000000000000",
+      "classification": "UNCHANGED_PASS",
+      "original": {
+        "status": "pass",
+        "reviewHash": "0xac4fbac3f814c32c0311a39bb1305394ad245510c55da3768b0bba5fd80c653a"
+      },
+      "candidate": {
+        "status": "pass",
+        "reviewHash": "0xac4fbac3f814c32c0311a39bb1305394ad245510c55da3768b0bba5fd80c653a",
+        "baseThreshold": "33333333334210"
+      },
+      "equalAcceptedPlan": true,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "12",
+      "hash": "0xc2f40255ee580e5867d103bbbfa52b13d40b97bdf7bbf55c3f37530bc3ed308b",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": false,
+      "zeroPartnerRecipient": false,
+      "sample": "double-threshold",
+      "saleRaw": "100000000000000",
+      "quoteThresholdRaw": "20000000000000",
+      "classification": "UNCHANGED_PASS",
+      "original": {
+        "status": "pass",
+        "reviewHash": "0x02243e3511f9e4ffad5ce4384a0166e78957a7ee0101f5de9d8c28b5b987068d"
+      },
+      "candidate": {
+        "status": "pass",
+        "reviewHash": "0x02243e3511f9e4ffad5ce4384a0166e78957a7ee0101f5de9d8c28b5b987068d",
+        "baseThreshold": "5555555555653"
+      },
+      "equalAcceptedPlan": true,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "13",
+      "hash": "0x2380172b7d06c26959f2b19e08a6606fa7867be1976c9af36ce88bd2a9b5b91f",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": false,
+      "zeroPartnerRecipient": false,
+      "sample": "template-derived",
+      "saleRaw": "100000000000000",
+      "quoteThresholdRaw": "10000000000000",
+      "classification": "UNCHANGED_PASS",
+      "original": {
+        "status": "pass",
+        "reviewHash": "0xf05ee1dd87dbc47b6ae4865d334d3f2321a73c6ff0ae5d765872acc13dc2e782"
+      },
+      "candidate": {
+        "status": "pass",
+        "reviewHash": "0xf05ee1dd87dbc47b6ae4865d334d3f2321a73c6ff0ae5d765872acc13dc2e782",
+        "baseThreshold": "12500000000247"
+      },
+      "equalAcceptedPlan": true,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "13",
+      "hash": "0x2380172b7d06c26959f2b19e08a6606fa7867be1976c9af36ce88bd2a9b5b91f",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": false,
+      "zeroPartnerRecipient": false,
+      "sample": "half-sale",
+      "saleRaw": "50000000000000",
+      "quoteThresholdRaw": "10000000000000",
+      "classification": "UNCHANGED_PASS",
+      "original": {
+        "status": "pass",
+        "reviewHash": "0xd55fd34f8587a44f0cb1623683e8f470c763ce0b4c311f2255c18d3a96c89b17"
+      },
+      "candidate": {
+        "status": "pass",
+        "reviewHash": "0xd55fd34f8587a44f0cb1623683e8f470c763ce0b4c311f2255c18d3a96c89b17",
+        "baseThreshold": "2777777777827"
+      },
+      "equalAcceptedPlan": true,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "13",
+      "hash": "0x2380172b7d06c26959f2b19e08a6606fa7867be1976c9af36ce88bd2a9b5b91f",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": false,
+      "zeroPartnerRecipient": false,
+      "sample": "half-threshold",
+      "saleRaw": "100000000000000",
+      "quoteThresholdRaw": "5000000000000",
+      "classification": "UNCHANGED_PASS",
+      "original": {
+        "status": "pass",
+        "reviewHash": "0xac4fbac3f814c32c0311a39bb1305394ad245510c55da3768b0bba5fd80c653a"
+      },
+      "candidate": {
+        "status": "pass",
+        "reviewHash": "0xac4fbac3f814c32c0311a39bb1305394ad245510c55da3768b0bba5fd80c653a",
+        "baseThreshold": "33333333334210"
+      },
+      "equalAcceptedPlan": true,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "13",
+      "hash": "0x2380172b7d06c26959f2b19e08a6606fa7867be1976c9af36ce88bd2a9b5b91f",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": false,
+      "zeroPartnerRecipient": false,
+      "sample": "double-threshold",
+      "saleRaw": "100000000000000",
+      "quoteThresholdRaw": "20000000000000",
+      "classification": "UNCHANGED_PASS",
+      "original": {
+        "status": "pass",
+        "reviewHash": "0x02243e3511f9e4ffad5ce4384a0166e78957a7ee0101f5de9d8c28b5b987068d"
+      },
+      "candidate": {
+        "status": "pass",
+        "reviewHash": "0x02243e3511f9e4ffad5ce4384a0166e78957a7ee0101f5de9d8c28b5b987068d",
+        "baseThreshold": "5555555555653"
+      },
+      "equalAcceptedPlan": true,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "14",
+      "hash": "0x5b82cc68ac46abc7ff4e5936f1af478b9688f9bc2bb008c30859bade664c450f",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": false,
+      "zeroPartnerRecipient": false,
+      "sample": "template-derived",
+      "saleRaw": "1000000000000",
+      "quoteThresholdRaw": "100000000",
+      "classification": "UNCHANGED_PASS",
+      "original": {
+        "status": "pass",
+        "reviewHash": "0x17921f7b7da36615e70e75508ade84178bbf27c090c94d4ccfa13163a86a8718"
+      },
+      "candidate": {
+        "status": "pass",
+        "reviewHash": "0x17921f7b7da36615e70e75508ade84178bbf27c090c94d4ccfa13163a86a8718",
+        "baseThreshold": "18627146"
+      },
+      "equalAcceptedPlan": true,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "14",
+      "hash": "0x5b82cc68ac46abc7ff4e5936f1af478b9688f9bc2bb008c30859bade664c450f",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": false,
+      "zeroPartnerRecipient": false,
+      "sample": "half-sale",
+      "saleRaw": "500000000000",
+      "quoteThresholdRaw": "100000000",
+      "classification": "UNCHANGED_PASS",
+      "original": {
+        "status": "pass",
+        "reviewHash": "0x9b43e0e40596f92fdca9e70902aee84fc0c442f79bc2024e79d0297e8019da98"
+      },
+      "candidate": {
+        "status": "pass",
+        "reviewHash": "0x9b43e0e40596f92fdca9e70902aee84fc0c442f79bc2024e79d0297e8019da98",
+        "baseThreshold": "4656700"
+      },
+      "equalAcceptedPlan": true,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "14",
+      "hash": "0x5b82cc68ac46abc7ff4e5936f1af478b9688f9bc2bb008c30859bade664c450f",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": false,
+      "zeroPartnerRecipient": false,
+      "sample": "half-threshold",
+      "saleRaw": "1000000000000",
+      "quoteThresholdRaw": "50000000",
+      "classification": "UNCHANGED_PASS",
+      "original": {
+        "status": "pass",
+        "reviewHash": "0xefd6fca72c34b6c6696a56eec8e75cb16873fb9e4d6b4f65298cd7d13d214168"
+      },
+      "candidate": {
+        "status": "pass",
+        "reviewHash": "0xefd6fca72c34b6c6696a56eec8e75cb16873fb9e4d6b4f65298cd7d13d214168",
+        "baseThreshold": "37255679"
+      },
+      "equalAcceptedPlan": true,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "14",
+      "hash": "0x5b82cc68ac46abc7ff4e5936f1af478b9688f9bc2bb008c30859bade664c450f",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": false,
+      "zeroPartnerRecipient": false,
+      "sample": "double-threshold",
+      "saleRaw": "1000000000000",
+      "quoteThresholdRaw": "200000000",
+      "classification": "UNCHANGED_PASS",
+      "original": {
+        "status": "pass",
+        "reviewHash": "0x6b66351815d022d11c008abb9bcec1e0aa7c4d002b97611146ade6350a926478"
+      },
+      "candidate": {
+        "status": "pass",
+        "reviewHash": "0x6b66351815d022d11c008abb9bcec1e0aa7c4d002b97611146ade6350a926478",
+        "baseThreshold": "9313400"
+      },
+      "equalAcceptedPlan": true,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "15",
+      "hash": "0xdddfff9e47ef1b8e950f6e1302923c280da3c80dda4198fa1a61b4b27bbeca93",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": false,
+      "zeroPartnerRecipient": false,
+      "sample": "template-derived",
+      "saleRaw": "1000000000000",
+      "quoteThresholdRaw": "1000000000000",
+      "classification": "UNCHANGED_PASS",
+      "original": {
+        "status": "pass",
+        "reviewHash": "0xeacd2dd6d729d11bd826668bd93ec4461cab5e1c4c2b9e7bc096fb7dfebd0beb"
+      },
+      "candidate": {
+        "status": "pass",
+        "reviewHash": "0xeacd2dd6d729d11bd826668bd93ec4461cab5e1c4c2b9e7bc096fb7dfebd0beb",
+        "baseThreshold": "10204081633"
+      },
+      "equalAcceptedPlan": true,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "15",
+      "hash": "0xdddfff9e47ef1b8e950f6e1302923c280da3c80dda4198fa1a61b4b27bbeca93",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": false,
+      "zeroPartnerRecipient": false,
+      "sample": "half-sale",
+      "saleRaw": "500000000000",
+      "quoteThresholdRaw": "1000000000000",
+      "classification": "UNCHANGED_PASS",
+      "original": {
+        "status": "pass",
+        "reviewHash": "0x387a2344c973e311e7c645bb3cb1f78a623ca9c101132f8ee71fbdab00d826ff"
+      },
+      "candidate": {
+        "status": "pass",
+        "reviewHash": "0x387a2344c973e311e7c645bb3cb1f78a623ca9c101132f8ee71fbdab00d826ff",
+        "baseThreshold": "2525252526"
+      },
+      "equalAcceptedPlan": true,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "15",
+      "hash": "0xdddfff9e47ef1b8e950f6e1302923c280da3c80dda4198fa1a61b4b27bbeca93",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": false,
+      "zeroPartnerRecipient": false,
+      "sample": "half-threshold",
+      "saleRaw": "1000000000000",
+      "quoteThresholdRaw": "500000000000",
+      "classification": "UNCHANGED_PASS",
+      "original": {
+        "status": "pass",
+        "reviewHash": "0x1a9f4df8847353367eee3902f8639280711f3b13b90ae666bb8d1c412265af02"
+      },
+      "candidate": {
+        "status": "pass",
+        "reviewHash": "0x1a9f4df8847353367eee3902f8639280711f3b13b90ae666bb8d1c412265af02",
+        "baseThreshold": "20833333334"
+      },
+      "equalAcceptedPlan": true,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "15",
+      "hash": "0xdddfff9e47ef1b8e950f6e1302923c280da3c80dda4198fa1a61b4b27bbeca93",
+      "enabled": true,
+      "mode": 0,
+      "zeroLeftoverReceiver": false,
+      "zeroPartnerRecipient": false,
+      "sample": "double-threshold",
+      "saleRaw": "1000000000000",
+      "quoteThresholdRaw": "2000000000000",
+      "classification": "UNCHANGED_PASS",
+      "original": {
+        "status": "pass",
+        "reviewHash": "0xce76e2ea0a474db2abd9e9a014b3b4d3f6dae161a6a74f3bad3f4910ad83eb8e"
+      },
+      "candidate": {
+        "status": "pass",
+        "reviewHash": "0xce76e2ea0a474db2abd9e9a014b3b4d3f6dae161a6a74f3bad3f4910ad83eb8e",
+        "baseThreshold": "5050505051"
+      },
+      "equalAcceptedPlan": true,
+      "unchangedTemplate": true
+    },
+    {
+      "id": "16",
+      "hash": "0x94c42d1e421753c66339f9f7455abbd347200d27dd681137745fb7c2e4fb1ec1",
+      "enabled": true,
+      "mode": 1,
+      "zeroLeftoverReceiver": false,
+      "zeroPartnerRecipient": false,
+      "classification": "UNSUPPORTED_MODE"
+    }
+  ]
+}

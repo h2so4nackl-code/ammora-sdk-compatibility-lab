@@ -1,0 +1,28 @@
+✔ team recipients reach SDK calldata while all other economics and the template remain unchanged (10.344266ms)
+✔ recipient files reject ambiguous overrides, missing fields, invalid/zero addresses and noncanonical IDs (0.53519ms)
+✔ a stale template, disabled template or wrong deployment is refused before authoring (2.043408ms)
+✔ review hash binds every selected recipient, owner, supply, chain and registry (6.445178ms)
+✖ issue #10: reviewed recipients replace zero template placeholders before derivation validation (1.729464ms)
+✔ zero selected leftover receiver is still rejected at the policy boundary (2.410149ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1039.630476
+
+✖ failing tests:
+
+test at tests/team-recipients.test.ts:1:4716
+✖ issue #10: reviewed recipients replace zero template placeholders before derivation validation (1.729464ms)
+  RangeError [Error]: Ammora V4 fee, recipient, vesting, or migration policy is invalid
+      at assertAmmoraV4Config (file://./node_modules/@ammora-protocol/sdk/dist/chunk-USSTFV3I.js:1:22261)
+      at assertLaunchCapacity (./src/launch/launch-capacity.ts:5:3)
+      at deriveConfigFromTemplate (./src/launch/config-from-template.ts:71:3)
+      at planTeamConfig (./src/launch/team/policy.ts:54:19)
+      at build (./tests/team-recipients.test.ts:17:136)
+      at TestContext.<anonymous> (./tests/team-recipients.test.ts:78:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)

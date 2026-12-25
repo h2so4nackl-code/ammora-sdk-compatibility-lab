@@ -1,0 +1,18 @@
+✔ actual pinned patch has exactly the three governed paths (1.905004ms)
+✔ modified patch without new digest fails (0.48732ms)
+✔ rehashed malicious target still cannot enter patch review (0.177482ms)
+✔ duplicate or path traversal patch headers are rejected after rehash (0.214357ms)
+✔ mode, rename, delete, copy or binary patch is rejected (0.601889ms)
+✔ actual change inventory requires all three changed and no extras (0.260786ms)
+✔ unexpected modified file prevents scope approval (0.181107ms)
+✔ missing and added files cannot be hidden (0.315325ms)
+✔ partial patch refuses complete scope claim (4.59034ms)
+✔ file inventory captures bytes and refuses links (6.517636ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 92.083816
